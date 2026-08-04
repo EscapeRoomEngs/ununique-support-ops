@@ -48,6 +48,22 @@ describe("TicketDetailPage", () => {
     expect(screen.getByRole("status")).toHaveTextContent("티켓을 찾을 수 없습니다");
   });
 
+  it("confirms draft processing changes before emitting an update", async () => {
+    const onTicketUpdate = vi.fn();
+    const user = userEvent.setup();
+
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} onTicketUpdate={onTicketUpdate} />);
+
+    await user.type(screen.getByRole("textbox", { name: "답변" }), "확인 후 안내드리겠습니다.");
+    await user.click(screen.getByRole("button", { name: "변경사항 저장" }));
+
+    expect(onTicketUpdate).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog", { name: "티켓 변경사항을 저장할까요?" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    expect(onTicketUpdate).toHaveBeenCalledWith(expect.objectContaining({ reply: "확인 후 안내드리겠습니다." }));
+    expect(screen.getByRole("status")).toHaveTextContent("티켓이 업데이트되었습니다");
+  });
+
   it("has no detectable accessibility violations", async () => {
     const { container } = render(
       <TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />,
