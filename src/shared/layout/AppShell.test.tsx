@@ -22,6 +22,7 @@ describe("AppShell", () => {
 
     expect(screen.getByRole("banner")).toHaveTextContent("Ununique Support Ops");
     expect(screen.getByRole("navigation", { name: "주요 메뉴" })).toBeVisible();
+    expect(document.querySelector(".app-shell__content")).toHaveStyle({ gap: "24px" });
     expect(screen.getByRole("heading", { name: "대시보드" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "티켓 목록" }));
     expect(screen.getByRole("heading", { name: "티켓 목록" })).toBeVisible();

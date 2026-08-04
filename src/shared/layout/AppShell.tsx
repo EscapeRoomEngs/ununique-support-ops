@@ -19,7 +19,7 @@ export function AppShell({ activeScreen, onNavigate, children }: AppShellProps) 
 
   return (
     <div className="uui-root app-shell">
-      <Container direction="column" align="stretch" className="app-shell__content">
+      <Container direction="column" align="stretch" spacing={24} className="app-shell__content">
         <header className="app-shell__header">
           <Body fontStyle="Small" fontColor="secondary">Ununique Support Ops</Body>
         </header>
