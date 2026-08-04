@@ -10,9 +10,9 @@ import {
   type DropdownOption,
 } from "@escaperoomengs/ununique-design-system-web";
 import { useMemo, useState } from "react";
-import { assignees, tickets } from "./mockTickets";
+import { assignees, tickets as mockTickets } from "./mockTickets";
 import { filterTickets, getPage, togglePageSelection } from "./ticketListState";
-import { ticketStatusLabels, type TicketFilters } from "./types";
+import { ticketStatusLabels, type Ticket, type TicketFilters } from "./types";
 
 const pageSize = 5;
 
@@ -27,6 +27,7 @@ type TicketListLoadState = "ready" | "loading" | "error";
 interface TicketListPageProps {
   initialLoadState?: TicketListLoadState;
   onTicketOpen?: (ticketId: string) => void;
+  tickets?: Ticket[];
 }
 
 const statusOptions = [
@@ -46,7 +47,7 @@ function formatUpdatedAt(updatedAt: string): string {
   }).format(new Date(updatedAt));
 }
 
-export function TicketListPage({ initialLoadState = "ready", onTicketOpen }: TicketListPageProps) {
+export function TicketListPage({ initialLoadState = "ready", onTicketOpen, tickets = mockTickets }: TicketListPageProps) {
   const [filters, setFilters] = useState<TicketFilters>(initialFilters);
   const [currentPage, setCurrentPage] = useState(1);
   const [loadState, setLoadState] = useState<TicketListLoadState>(initialLoadState);
@@ -56,7 +57,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen }: Tic
 
   const filteredTickets = useMemo(
     () => filterTickets(tickets, filters),
-    [filters],
+    [filters, tickets],
   );
   const totalPageCount = Math.max(Math.ceil(filteredTickets.length / pageSize), 1);
   const currentPageTickets = getPage(filteredTickets, currentPage, pageSize);
