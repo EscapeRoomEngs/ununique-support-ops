@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ThemeProvider } from "@escaperoomengs/ununique-design-system-web";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { TicketDetailPage } from "../features/tickets/TicketDetailPage";
 import { TicketListPage } from "../features/tickets/TicketListPage";
@@ -33,17 +34,19 @@ export default function App() {
   const activeScreen = screen.name === "ticket-detail" ? "tickets" : screen.name;
 
   return (
-    <AppShell activeScreen={activeScreen} onNavigate={navigate}>
-      {screen.name === "dashboard" ? <DashboardPage tickets={tickets} onTicketOpen={openTicket} /> : null}
-      {screen.name === "tickets" ? <TicketListPage tickets={tickets} onTicketOpen={openTicket} /> : null}
-      {screen.name === "ticket-detail" ? (
-        <TicketDetailPage
-          ticketId={screen.ticketId}
-          tickets={tickets}
-          onTicketUpdate={(update) => updateTicket(screen.ticketId, update)}
-          onBackToList={() => setScreen({ name: "tickets" })}
-        />
-      ) : null}
-    </AppShell>
+    <ThemeProvider theme="red">
+      <AppShell activeScreen={activeScreen} onNavigate={navigate}>
+        {screen.name === "dashboard" ? <DashboardPage tickets={tickets} onTicketOpen={openTicket} /> : null}
+        {screen.name === "tickets" ? <TicketListPage tickets={tickets} onTicketOpen={openTicket} /> : null}
+        {screen.name === "ticket-detail" ? (
+          <TicketDetailPage
+            ticketId={screen.ticketId}
+            tickets={tickets}
+            onTicketUpdate={(update) => updateTicket(screen.ticketId, update)}
+            onBackToList={() => setScreen({ name: "tickets" })}
+          />
+        ) : null}
+      </AppShell>
+    </ThemeProvider>
   );
 }

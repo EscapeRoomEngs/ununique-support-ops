@@ -26,6 +26,21 @@ describe("TicketListPage", () => {
       .toHaveClass("ticket-list-page__section-heading");
   });
 
+  it("filters tickets when an operator selects New with the keyboard", async () => {
+    const user = userEvent.setup();
+    render(<TicketListPage />);
+
+    const statusFilter = within(screen.getByRole("group", { name: "상태" })).getByRole(
+      "combobox",
+      { name: "전체 상태" },
+    );
+    statusFilter.focus();
+    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+
+    expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
+    expect(screen.queryByText("로그인 오류 문의")).not.toBeInTheDocument();
+  });
+
   it("filters visible tickets when an operator searches by keyword", async () => {
     const user = userEvent.setup();
 
@@ -46,8 +61,8 @@ describe("TicketListPage", () => {
     render(<TicketListPage />);
 
     const statusFilter = within(screen.getByRole("group", { name: "상태" }));
-    await user.click(statusFilter.getByRole("button", { name: "옵션 목록 열기" }));
-    await user.click(statusFilter.getByRole("button", { name: "신규" }));
+    await user.click(statusFilter.getByRole("combobox", { name: "전체 상태" }));
+    await user.click(screen.getByRole("option", { name: "신규" }));
 
     expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
     expect(screen.queryByText("로그인 오류 문의")).not.toBeInTheDocument();
