@@ -2,7 +2,15 @@
 
 ## Heading semantics are coupled to visual size
 
-`Heading` maps `fontStyle="Large"`, `"Medium"`, and `"Small"` directly to native `h1`, `h2`, and `h3` elements. The ticket-list page needs the Small visual treatment for peer section headings while preserving an h1 page heading and h2 section hierarchy. Because the component has no semantic-level or `as` prop, the page must override the exposed heading role with `role="heading" aria-level={2}`. Expose a semantic heading-level API independent of visual `fontStyle` so consumers do not need this accessibility workaround.
+`Heading` maps `fontStyle="Large"`, `"Medium"`, and `"Small"` directly to native `h1`, `h2`, and `h3` elements. The support console therefore uses the Medium visual treatment for every h2 section even when a denser visual size would be preferable. Expose a semantic heading-level or `as` API independent of visual `fontStyle` so consumers can preserve the document outline without coupling it to type scale.
+
+## Title cannot choose a semantic element
+
+`Title` always renders `h4`, `h5`, or `h6` according to its visual `fontStyle`. Dashboard status counts need Title emphasis but are values inside an already-labelled h2 section, not additional headings. The console currently passes `role="presentation"` to avoid introducing skipped or misleading heading levels. Add an `as` or semantic-element prop so Title typography can be rendered as non-heading text when the content is not a document heading.
+
+## Container has no inset API
+
+`Container` exposes layout direction, alignment, gap, surface color, border color, and radius, but no padding/inset prop. The console can therefore validate Container-owned surfaces only without an internal inset; adding consumer CSS would move surface composition back into the app. Expose a token-constrained padding/inset API so bordered and colored containers can provide their own internal spacing.
 
 ## Responsive breakpoint token unavailable
 

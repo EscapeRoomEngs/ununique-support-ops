@@ -11,7 +11,7 @@ describe("TicketListPage", () => {
     render(<TicketListPage />);
 
     const filterRegion = screen.getByRole("region", { name: "티켓 검색 및 필터" });
-    const searchField = screen.getByRole("textbox", { name: "티켓 검색" });
+    const searchField = screen.getByRole("textbox", { name: "검색어" });
 
     expect(filterRegion).toHaveClass("ticket-list-page__filter-panel");
     expect(searchField.closest(".ticket-list-page__filter-search"))
@@ -62,7 +62,7 @@ describe("TicketListPage", () => {
     expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
     expect(screen.getByText("로그인 오류 문의")).toBeVisible();
 
-    await user.type(screen.getByRole("textbox", { name: "티켓 검색" }), "결제");
+    await user.type(screen.getByRole("textbox", { name: "검색어" }), "결제");
 
     expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
     expect(screen.queryByText("로그인 오류 문의")).not.toBeInTheDocument();
@@ -118,7 +118,7 @@ describe("TicketListPage", () => {
 
     render(<TicketListPage />);
 
-    await user.type(screen.getByRole("textbox", { name: "티켓 검색" }), "없는 문의");
+    await user.type(screen.getByRole("textbox", { name: "검색어" }), "없는 문의");
 
     expect(screen.getByRole("status")).toHaveTextContent("조건에 맞는 티켓이 없습니다");
     const resetButton = screen.getByRole("button", { name: "필터 초기화" });

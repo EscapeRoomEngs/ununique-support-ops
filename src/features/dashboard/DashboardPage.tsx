@@ -138,7 +138,7 @@ export function DashboardPage({
               </Container>
             ) : (
               <div className="dashboard-page__table-scroll">
-                <table className="ticket-list-page__table">
+                <table className="dashboard-page__table">
                   <thead>
                     <tr>
                       <th scope="col">티켓 번호</th>

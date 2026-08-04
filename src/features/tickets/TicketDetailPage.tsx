@@ -179,8 +179,8 @@ export function TicketDetailPage({
             티켓 처리
           </Heading>
           <div className="ticket-detail-page__processing">
-            <fieldset className="ticket-list-page__filter-group">
-              <legend className="ticket-list-page__label">상태</legend>
+            <fieldset className="ticket-detail-page__filter-group">
+              <legend>상태</legend>
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={statusOptions}
@@ -188,8 +188,8 @@ export function TicketDetailPage({
                 onChange={(option) => { setDraftStatus(String(option.id)); setIsUpdated(false); }}
               />
             </fieldset>
-            <fieldset className="ticket-list-page__filter-group">
-              <legend className="ticket-list-page__label">담당자</legend>
+            <fieldset className="ticket-detail-page__filter-group">
+              <legend>담당자</legend>
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={assigneeOptions}

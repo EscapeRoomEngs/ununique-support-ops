@@ -124,7 +124,6 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
                 <Label htmlFor="ticket-search" fontColor="secondary">검색어</Label>
                 <TextField
                   id="ticket-search"
-                  aria-label="티켓 검색"
                   placeholder="티켓 번호, 제목, 고객명을 입력하세요"
                   size="Large"
                   value={filters.keyword}
