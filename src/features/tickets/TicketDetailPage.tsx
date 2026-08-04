@@ -96,13 +96,29 @@ export function TicketDetailPage({
           <Button text="티켓 목록으로 돌아가기" property="outlined" onClick={onBackToList} />
         </header>
 
-        <section aria-labelledby="ticket-message-heading">
-          <h2 id="ticket-message-heading" className="ticket-list-page__section-title">문의 내용</h2>
+        <section className="ticket-detail-page__section" aria-labelledby="ticket-message-heading">
+          <Heading
+            fontStyle="Small"
+            role="heading"
+            aria-level={2}
+            className="ticket-list-page__section-heading"
+            id="ticket-message-heading"
+          >
+            문의 내용
+          </Heading>
           <Body>{ticket.message}</Body>
         </section>
 
-        <section aria-labelledby="ticket-customer-heading">
-          <h2 id="ticket-customer-heading" className="ticket-list-page__section-title">고객 정보</h2>
+        <section className="ticket-detail-page__section" aria-labelledby="ticket-customer-heading">
+          <Heading
+            fontStyle="Small"
+            role="heading"
+            aria-level={2}
+            className="ticket-list-page__section-heading"
+            id="ticket-customer-heading"
+          >
+            고객 정보
+          </Heading>
           <dl className="ticket-detail-page__customer-list">
             <div><dt>회사명</dt><dd>{ticket.customer.organizationName}</dd></div>
             <div><dt>담당자</dt><dd>{ticket.customer.contactName}</dd></div>
@@ -111,8 +127,16 @@ export function TicketDetailPage({
           </dl>
         </section>
 
-        <section aria-labelledby="ticket-processing-heading">
-          <h2 id="ticket-processing-heading" className="ticket-list-page__section-title">티켓 처리</h2>
+        <section className="ticket-detail-page__section" aria-labelledby="ticket-processing-heading">
+          <Heading
+            fontStyle="Small"
+            role="heading"
+            aria-level={2}
+            className="ticket-list-page__section-heading"
+            id="ticket-processing-heading"
+          >
+            티켓 처리
+          </Heading>
           <div className="ticket-detail-page__processing">
             <fieldset className="ticket-list-page__filter-group">
               <legend className="ticket-list-page__label">상태</legend>
@@ -132,17 +156,27 @@ export function TicketDetailPage({
                 onChange={(option) => { setDraftAssigneeId(String(option.id)); setIsUpdated(false); }}
               />
             </fieldset>
-            <div>
+            <div className="ticket-detail-page__processing-field">
               <label htmlFor="ticket-reply" className="ticket-list-page__label">답변</label>
               <TextField id="ticket-reply" aria-label="답변" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
             </div>
-            <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
-            {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}
+            <div className="ticket-detail-page__processing-actions">
+              <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
+              {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="ticket-history-heading">
-          <h2 id="ticket-history-heading" className="ticket-list-page__section-title">처리 이력</h2>
+        <section className="ticket-detail-page__section" aria-labelledby="ticket-history-heading">
+          <Heading
+            fontStyle="Small"
+            role="heading"
+            aria-level={2}
+            className="ticket-list-page__section-heading"
+            id="ticket-history-heading"
+          >
+            처리 이력
+          </Heading>
           <ol className="ticket-detail-page__history">
             {ticket.history.map((historyItem) => (
               <li key={historyItem.id}>

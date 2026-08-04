@@ -11,6 +11,8 @@ describe("TicketDetailPage", () => {
     render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
 
     expect(screen.getByRole("heading", { name: "결제 내역 확인 요청" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "티켓 처리" }))
+      .toHaveClass("ticket-detail-page__section");
     expect(screen.getByText("결제 내역을 확인하고 싶습니다.")).toBeVisible();
     expect(screen.getByText("주식회사 유니크")).toBeVisible();
     expect(screen.getByRole("heading", { name: "처리 이력" })).toBeVisible();

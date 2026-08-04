@@ -58,8 +58,19 @@ export function DashboardPage({
         </div>
       ) : (
         <>
-          <section aria-labelledby="ticket-status-summary-heading">
-            <h2 id="ticket-status-summary-heading" className="ticket-list-page__section-title">상태별 티켓</h2>
+          <section
+            className="dashboard-page__summary-section"
+            aria-labelledby="ticket-status-summary-heading"
+          >
+            <Heading
+              fontStyle="Small"
+              role="heading"
+              aria-level={2}
+              className="ticket-list-page__section-heading"
+              id="ticket-status-summary-heading"
+            >
+              상태별 티켓
+            </Heading>
             <div className="dashboard-page__summary-grid">
               {statusOrder.map((status) => (
                 <Container key={status} direction="column" align="stretch" className="dashboard-page__summary-card">
@@ -70,8 +81,19 @@ export function DashboardPage({
             </div>
           </section>
 
-          <section aria-labelledby="pending-ticket-heading">
-            <h2 id="pending-ticket-heading" className="ticket-list-page__section-title">처리 대기 티켓</h2>
+          <section
+            className="dashboard-page__pending-section"
+            aria-labelledby="pending-ticket-heading"
+          >
+            <Heading
+              fontStyle="Small"
+              role="heading"
+              aria-level={2}
+              className="ticket-list-page__section-heading"
+              id="pending-ticket-heading"
+            >
+              처리 대기 티켓
+            </Heading>
             {pendingTickets.length === 0 ? (
               <div role="status" className="dashboard-page__state">
                 <Body>처리 대기 티켓이 없습니다.</Body>

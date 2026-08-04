@@ -1,8 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe, toHaveNoViolations } from "jest-axe";
 import { describe, expect, it, vi } from "vitest";
 import { tickets } from "../tickets/mockTickets";
 import { DashboardPage } from "./DashboardPage";
+
+expect.extend(toHaveNoViolations);
 
 describe("DashboardPage", () => {
   it("shows the ticket count for each status", () => {
@@ -10,6 +13,7 @@ describe("DashboardPage", () => {
 
     const summary = screen.getByRole("region", { name: "상태별 티켓" });
 
+    expect(summary).toHaveClass("dashboard-page__summary-section");
     expect(within(summary).getByText("신규")).toBeVisible();
     expect(within(summary).getAllByText("3건")).toHaveLength(4);
   });
@@ -54,5 +58,11 @@ describe("DashboardPage", () => {
     render(<DashboardPage tickets={noPendingTickets} />);
 
     expect(screen.getByRole("status")).toHaveTextContent("처리 대기 티켓이 없습니다");
+  });
+
+  it("has no detectable accessibility violations", async () => {
+    const { container } = render(<DashboardPage />);
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
