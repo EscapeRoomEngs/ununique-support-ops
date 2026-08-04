@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe, toHaveNoViolations } from "jest-axe";
 import { describe, expect, it, vi } from "vitest";
 import { TicketDetailPage } from "./TicketDetailPage";
+
+expect.extend(toHaveNoViolations);
 
 describe("TicketDetailPage", () => {
   it("renders the inquiry, customer, and processing history", () => {
@@ -43,5 +46,13 @@ describe("TicketDetailPage", () => {
     render(<TicketDetailPage ticketId="TKT-9999" onBackToList={() => undefined} />);
 
     expect(screen.getByRole("status")).toHaveTextContent("티켓을 찾을 수 없습니다");
+  });
+
+  it("has no detectable accessibility violations", async () => {
+    const { container } = render(
+      <TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />,
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

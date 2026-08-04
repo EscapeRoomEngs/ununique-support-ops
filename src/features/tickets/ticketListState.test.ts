@@ -6,6 +6,17 @@ import {
 } from "./ticketListState";
 import type { Ticket } from "./types";
 
+const ticketDetail: Pick<Ticket, "message" | "customer" | "history"> = {
+  message: "테스트 문의입니다.",
+  customer: {
+    organizationName: "테스트 회사",
+    contactName: "테스트 담당자",
+    email: "test@example.com",
+    planName: "Growth",
+  },
+  history: [],
+};
+
 const tickets: Ticket[] = [
   {
     id: "TKT-1001",
@@ -14,6 +25,7 @@ const tickets: Ticket[] = [
     status: "new",
     assigneeId: "jiyun",
     updatedAt: "2026-08-03T09:10:00+09:00",
+    ...ticketDetail,
   },
   {
     id: "TKT-1002",
@@ -22,6 +34,7 @@ const tickets: Ticket[] = [
     status: "in_progress",
     assigneeId: "minsu",
     updatedAt: "2026-08-03T08:45:00+09:00",
+    ...ticketDetail,
   },
   {
     id: "TKT-1003",
@@ -30,6 +43,7 @@ const tickets: Ticket[] = [
     status: "waiting_customer",
     assigneeId: "jiyun",
     updatedAt: "2026-08-02T17:20:00+09:00",
+    ...ticketDetail,
   },
 ];
 
