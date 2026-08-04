@@ -16,6 +16,16 @@ describe("TicketListPage", () => {
       .toHaveClass("ticket-list-page__table-surface");
   });
 
+  it("keeps a level-one page heading and level-two section headings", () => {
+    render(<TicketListPage />);
+
+    expect(screen.getByRole("heading", { name: "티켓 목록", level: 1 })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "티켓 검색 및 필터", level: 2 }))
+      .toHaveClass("ticket-list-page__section-heading");
+    expect(screen.getByRole("heading", { name: "검색 결과", level: 2 }))
+      .toHaveClass("ticket-list-page__section-heading");
+  });
+
   it("filters visible tickets when an operator searches by keyword", async () => {
     const user = userEvent.setup();
 

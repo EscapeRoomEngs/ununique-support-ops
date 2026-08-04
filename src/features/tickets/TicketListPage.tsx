@@ -86,12 +86,20 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
     <section className="uui-root ticket-list-page" aria-labelledby="ticket-list-heading">
       <Container direction="column" align="stretch" className="ticket-list-page__content">
         <header>
-          <Heading fontStyle="Medium" id="ticket-list-heading">티켓 목록</Heading>
+          <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
           <Body fontColor="secondary">고객 문의를 검색하고 처리 상태를 확인하세요.</Body>
         </header>
 
         <section className="ticket-list-page__filter-panel" aria-labelledby="ticket-filter-heading">
-          <Heading fontStyle="Small" id="ticket-filter-heading">티켓 검색 및 필터</Heading>
+          <Heading
+            fontStyle="Small"
+            role="heading"
+            aria-level={2}
+            className="ticket-list-page__section-heading"
+            id="ticket-filter-heading"
+          >
+            티켓 검색 및 필터
+          </Heading>
           <div className="ticket-list-page__filters">
             <div>
               <label htmlFor="ticket-search" className="ticket-list-page__label">검색어</label>
@@ -139,7 +147,15 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
 
         <section className="ticket-list-page__table-surface" aria-labelledby="ticket-results-heading">
           <div className="ticket-list-page__results-heading">
-            <Heading fontStyle="Small" id="ticket-results-heading">검색 결과</Heading>
+            <Heading
+              fontStyle="Small"
+              role="heading"
+              aria-level={2}
+              className="ticket-list-page__section-heading"
+              id="ticket-results-heading"
+            >
+              검색 결과
+            </Heading>
             <Body fontColor="secondary" className="ticket-list-page__result-summary">
               <span>{filteredTickets.length}건</span>
               <span aria-live="polite">{selectedTicketIds.size}건 선택됨</span>
