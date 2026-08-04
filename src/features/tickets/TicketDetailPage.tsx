@@ -182,6 +182,7 @@ export function TicketDetailPage({
             <fieldset className="ticket-detail-page__filter-group">
               <legend>상태</legend>
               <Dropdown
+                className="ticket-detail-page__filter-dropdown"
                 keyValue={{ id: "id", name: "name" }}
                 optionList={statusOptions}
                 selected={statusOptions.find((option) => option.id === selectedStatus)}
@@ -191,6 +192,7 @@ export function TicketDetailPage({
             <fieldset className="ticket-detail-page__filter-group">
               <legend>담당자</legend>
               <Dropdown
+                className="ticket-detail-page__filter-dropdown"
                 keyValue={{ id: "id", name: "name" }}
                 optionList={assigneeOptions}
                 selected={assigneeOptions.find((option) => option.id === selectedAssigneeId)}

@@ -10,7 +10,11 @@
 
 ## Container has no inset API
 
-`Container` exposes layout direction, alignment, gap, surface color, border color, and radius, but no padding/inset prop. The console can therefore validate Container-owned surfaces only without an internal inset; adding consumer CSS would move surface composition back into the app. Expose a token-constrained padding/inset API so bordered and colored containers can provide their own internal spacing.
+`Container` exposes layout direction, alignment, gap, surface color, border color, and radius, but no padding/inset prop. Without consumer CSS, content sits directly against a bordered surface. The console temporarily applies token-based padding only to its existing ticket-list, dashboard, and ticket-detail surface classes; `Container` continues to own their background, border, radius, and child spacing. Expose a token-constrained padding/inset API so this feature-local workaround can be removed.
+
+## Form-control wrappers cannot request fluid width
+
+`TextField` and `Dropdown` expose fixed size presets but no `fullWidth` or wrapper-class API. `TextField` passes `className` to its input, while `Dropdown` passes it to its button, so neither API can size the fixed-width wrapper on a responsive form row. The console limits its workaround to immediate wrapper selectors inside feature-specific search and fieldset containers, and assigns feature classes directly to Dropdown buttons instead of targeting `fieldset > div > button`. Expose a fluid-width option or a public wrapper class/style hook so applications do not depend on component DOM structure.
 
 ## Responsive breakpoint token unavailable
 

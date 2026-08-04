@@ -9,6 +9,14 @@ body {
   color: var(--color-uui-text-primary);
 }
 
+.ticket-list-page__filter-panel,
+.ticket-list-page__table-surface,
+.dashboard-page__summary-section,
+.dashboard-page__pending-section,
+.ticket-detail-page__section {
+  padding: calc(var(--spacing) * 6);
+}
+
 .ticket-list-page__filters {
   display: flex;
   flex-wrap: nowrap;
@@ -37,11 +45,12 @@ body {
   border: 0;
 }
 
-.ticket-list-page__filters > div > div,
+.ticket-list-page__filter-search > div,
 .ticket-list-page__filter-group > div,
-.ticket-list-page__filter-group > div > button,
 .ticket-detail-page__filter-group > div,
-.ticket-detail-page__filter-group > div > button {
+.ticket-detail-page__processing-field > div,
+.ticket-list-page__filter-dropdown,
+.ticket-detail-page__filter-dropdown {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -175,8 +184,7 @@ body {
 }
 
 .ticket-detail-page__processing .ticket-detail-page__filter-group,
-.ticket-detail-page__processing-field,
-.ticket-detail-page__processing-field > div {
+.ticket-detail-page__processing-field {
   width: 100%;
   max-width: 100%;
 }
@@ -205,6 +213,11 @@ body {
 
   .ticket-list-page__filter-reset {
     align-self: flex-start;
+  }
+
+  .ticket-list-page__filter-panel,
+  .ticket-list-page__table-surface {
+    padding: calc(var(--spacing) * 4);
   }
 
   .ticket-list-page__results-heading {

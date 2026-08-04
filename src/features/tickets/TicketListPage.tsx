@@ -134,6 +134,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
                 <legend>상태</legend>
                 <Dropdown
+                  className="ticket-list-page__filter-dropdown"
                   keyValue={{ id: "id", name: "name" }}
                   optionList={statusOptions}
                   selected={statusOptions.find((option) => option.id === filters.status)}
@@ -147,6 +148,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
                 <legend>담당자</legend>
                 <Dropdown
+                  className="ticket-list-page__filter-dropdown"
                   keyValue={{ id: "id", name: "name" }}
                   optionList={assigneeOptions}
                   selected={assigneeOptions.find((option) => option.id === filters.assigneeId)}
