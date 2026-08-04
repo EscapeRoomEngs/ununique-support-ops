@@ -39,6 +39,15 @@ describe("TicketListPage", () => {
     expect(screen.getByLabelText("검색어")).toHaveAttribute("id", "ticket-search");
   });
 
+  it("keeps keyboard focus on the search field", async () => {
+    const user = userEvent.setup();
+    render(<TicketListPage />);
+
+    await user.tab();
+
+    expect(screen.getByRole("textbox", { name: "검색어" })).toHaveFocus();
+  });
+
   it("filters tickets when an operator selects New with the keyboard", async () => {
     const user = userEvent.setup();
     render(<TicketListPage />);

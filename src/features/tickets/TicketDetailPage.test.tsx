@@ -22,6 +22,15 @@ describe("TicketDetailPage", () => {
       .toHaveStyle({ gap: "24px" });
   });
 
+  it("keeps keyboard focus on the reply field", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    const reply = screen.getByRole("textbox", { name: "답변" });
+    reply.focus();
+
+    expect(reply).toHaveFocus();
+  });
+
   it("returns to the ticket list when the return action is selected", async () => {
     const onBackToList = vi.fn();
     const user = userEvent.setup();

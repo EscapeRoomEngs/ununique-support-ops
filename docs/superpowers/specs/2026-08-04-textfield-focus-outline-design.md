@@ -11,7 +11,10 @@
 - `TextField`는 계속 `@escaperoomengs/ununique-design-system-web`의 공개 API만 사용한다.
 - 디자인 시스템 공개 스타일의 실제 로딩 여부와 포커스 상태 DOM/class를 먼저 검증한다.
 - 포커스 표시는 컨테이너의 token 기반 focus border/outline 한 겹만 남긴다.
-- 앱 CSS가 input 자체의 outline, border, color를 임의로 덮어쓰지 않는다.
+- 앱 CSS는 input 자체의 outline, border, color를 임의로 덮어쓰지 않는다. 단, 사용자 승인에
+  따라 기존 티켓 목록 검색과 티켓 상세 답변 wrapper의 immediate-child input에만 `border: 0`을
+  적용해 browser-native inset border를 제거한다. 디자인 시스템 wrapper의 focus-within 브랜드
+  border는 그대로 유지한다.
 - 패키지 구현 또는 API 결함이 원인이면 앱에서 숨기지 않고
   `docs/design-system-feedback.md`에 재현 조건과 필요한 API/수정을 기록한다.
 

@@ -59,6 +59,17 @@ body {
   max-width: 100%;
 }
 
+.ticket-list-page__filter-search > div:has(input:focus-visible),
+.ticket-detail-page__processing-field > div:has(input:focus-visible) {
+  outline: none;
+  outline-offset: 0;
+}
+
+.ticket-list-page__filter-search > div > input,
+.ticket-detail-page__processing-field > div > input {
+  border: 0;
+}
+
 .ticket-list-page__results-heading {
   display: flex;
   align-items: center;

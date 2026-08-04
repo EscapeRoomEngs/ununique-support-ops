@@ -14,6 +14,9 @@
 - 새 의존성·hex 색상·인라인 스타일·범용 input wrapper를 추가하지 않는다.
 - 포커스 위치는 키보드 사용자에게 유지되어야 하며, 브랜드 border는 DS `focus-within` 스타일이 담당한다.
 - 화면 전용 selector는 검색과 답변 `TextField`의 기존 feature wrapper로 제한한다.
+- 사용자 승인 예외로 기존 feature wrapper의 immediate-child input에만 `border: 0`을 적용해
+  browser-native inset border를 제거한다. wrapper의 DS focus-within 브랜드 border는 유지하며,
+  다른 input·색상·shadow·inline style은 변경하지 않는다.
 - 패키지의 `TextField`에 wrapper `className`/focus appearance API가 없다는 점을 `docs/design-system-feedback.md`에 기록한다.
 - 완료 전 `npm run lint`, `npm run test`, `npm run build`를 실행한다.
 
@@ -33,7 +36,7 @@
 - Produces: 검색·답변 필드가 keyboard focus를 받고, 외곽 focus outline은 제거되며,
   DS focus-within border가 유일한 포커스 표시가 되는 화면 전용 CSS 규칙.
 
-- [ ] **Step 1: 포커스 동작을 보호하는 실패 테스트를 작성한다.**
+- [x] **Step 1: 포커스 동작을 보호하는 실패 테스트를 작성한다.**
 
   두 테스트 파일에 keyboard focus를 확인하는 테스트를 추가한다.
 
@@ -58,14 +61,14 @@
   });
   ```
 
-- [ ] **Step 2: 기존 포커스 흐름을 확인한다.**
+- [x] **Step 2: 기존 포커스 흐름을 확인한다.**
 
   Run: `npm test -- TicketListPage.test.tsx TicketDetailPage.test.tsx`
 
   Expected: keyboard focus와 기존 상호작용·axe 테스트가 PASS. visual pseudo-class는
   JSDOM이 계산하지 못하므로, 수정 전·후 실제 browser screenshot을 별도 확인한다.
 
-- [ ] **Step 3: feature-local focus outline 규칙을 추가한다.**
+- [x] **Step 3: feature-local focus outline 규칙을 추가한다.**
 
   `src/styles/app.css`의 기존 wrapper width 규칙 근처에 다음 범위만 추가한다.
 
@@ -77,11 +80,13 @@
   }
   ```
 
-  이 규칙은 DS wrapper의 이중 outer outline만 제거한다. `border`, `border-color`,
-  `background`, `box-shadow`, 임의 색상을 추가하지 않는다. DS의
-  `focus-within:border-uui-focus-brand`가 기존대로 브랜드 focus border를 표시한다.
+  이 규칙은 DS wrapper의 이중 outer outline만 제거한다. 사용자 승인 예외로, 동일한 두
+  feature wrapper의 immediate-child input에는 browser-native inset border를 제거하는
+  `border: 0`을 추가한다. `border-color`, `background`, `box-shadow`, 임의 색상은
+  추가하지 않는다. DS의 `focus-within:border-uui-focus-brand`가 기존대로 브랜드 focus
+  border를 표시한다.
 
-- [ ] **Step 4: 피드백을 기록한다.**
+- [x] **Step 4: 피드백을 기록한다.**
 
   `docs/design-system-feedback.md`에 다음을 추가한다.
 
@@ -92,7 +97,7 @@
     (`border` | `outline`) 또는 wrapper `className` API가 필요하다.
   ```
 
-- [ ] **Step 5: 동작·접근성·시각 검증을 통과시킨다.**
+- [x] **Step 5: 동작·접근성·시각 검증을 통과시킨다.**
 
   Run:
 

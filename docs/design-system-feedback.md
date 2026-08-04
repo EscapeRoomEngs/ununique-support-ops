@@ -16,6 +16,15 @@
 
 `TextField` and `Dropdown` expose fixed size presets but no `fullWidth` or wrapper-class API. `TextField` passes `className` to its input, while `Dropdown` passes it to its button, so neither API can size the fixed-width wrapper on a responsive form row. The console limits its workaround to immediate wrapper selectors inside feature-specific search and fieldset containers, and assigns feature classes directly to Dropdown buttons instead of targeting `fieldset > div > button`. Expose a fluid-width option or a public wrapper class/style hook so applications do not depend on component DOM structure.
 
+## TextField focus appearance cannot be configured at the wrapper
+
+- TextField는 wrapper className 또는 focus appearance prop을 노출하지 않는다.
+  운영 화면에서 border-only focus가 필요해 기존 feature wrapper의 immediate child와
+  `:has(input:focus-visible)`을 사용하는 임시 규칙이 필요했다. browser-native inset input
+  border가 DS wrapper의 focus-within border와 이중으로 보여, 사용자 승인 예외로 두 화면의
+  immediate-child input에만 `border: 0`도 필요했다. `focusStyle` (`border` | `outline`)과
+  wrapper `className`, 또는 input border reset API가 필요하다.
+
 ## Responsive breakpoint token unavailable
 
 The package exposes spacing and radius tokens but no breakpoint token or responsive container API. The support console uses the single `@media (max-width: 48rem)` breakpoint to reduce the shared app-shell inset and stack screen-specific grids and filters on compact viewports; layout spacing remains token-based, and responsive tables use `max-content` rather than a literal width. Expose responsive breakpoint tokens or container-query APIs so consumer applications can keep all responsive thresholds inside the design system.
