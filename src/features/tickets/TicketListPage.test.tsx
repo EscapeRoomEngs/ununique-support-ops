@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { TicketListPage } from "./TicketListPage";
 
 expect.extend(toHaveNoViolations);
@@ -54,6 +54,16 @@ describe("TicketListPage", () => {
 
     expect(screen.getByText("정산 영수증 발급 요청")).toBeVisible();
     expect(screen.queryByText("결제 내역 확인 요청")).not.toBeInTheDocument();
+  });
+
+  it("opens a ticket when its subject is activated", async () => {
+    const onTicketOpen = vi.fn();
+    const user = userEvent.setup();
+
+    render(<TicketListPage onTicketOpen={onTicketOpen} />);
+
+    await user.click(screen.getByRole("button", { name: "TKT-1001 결제 내역 확인 요청 열기" }));
+    expect(onTicketOpen).toHaveBeenCalledWith("TKT-1001");
   });
 
   it("shows a reset action when no ticket matches", async () => {

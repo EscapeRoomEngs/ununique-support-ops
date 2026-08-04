@@ -26,6 +26,7 @@ type TicketListLoadState = "ready" | "loading" | "error";
 
 interface TicketListPageProps {
   initialLoadState?: TicketListLoadState;
+  onTicketOpen?: (ticketId: string) => void;
 }
 
 const statusOptions = [
@@ -45,7 +46,7 @@ function formatUpdatedAt(updatedAt: string): string {
   }).format(new Date(updatedAt));
 }
 
-export function TicketListPage({ initialLoadState = "ready" }: TicketListPageProps) {
+export function TicketListPage({ initialLoadState = "ready", onTicketOpen }: TicketListPageProps) {
   const [filters, setFilters] = useState<TicketFilters>(initialFilters);
   const [currentPage, setCurrentPage] = useState(1);
   const [loadState, setLoadState] = useState<TicketListLoadState>(initialLoadState);
@@ -81,7 +82,7 @@ export function TicketListPage({ initialLoadState = "ready" }: TicketListPagePro
   }
 
   return (
-    <section className="ticket-list-page" aria-labelledby="ticket-list-heading">
+    <section className="uui-root ticket-list-page" aria-labelledby="ticket-list-heading">
       <Container direction="column" align="stretch" className="ticket-list-page__content">
         <header>
           <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
@@ -201,7 +202,15 @@ export function TicketListPage({ initialLoadState = "ready" }: TicketListPagePro
                           />
                         </td>
                         <td>{ticket.id}</td>
-                        <td>{ticket.subject}</td>
+                        <td>
+                          <Button
+                            text={ticket.subject}
+                            property="outlined"
+                            aria-label={`${ticket.id} ${ticket.subject} 열기`}
+                            disabled={!onTicketOpen}
+                            onClick={() => onTicketOpen?.(ticket.id)}
+                          />
+                        </td>
                         <td>{ticket.customerName}</td>
                         <td>{ticketStatusLabels[ticket.status]}</td>
                         <td>{assignee?.name ?? "미배정"}</td>
