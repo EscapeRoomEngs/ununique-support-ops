@@ -86,12 +86,12 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
     <section className="uui-root ticket-list-page" aria-labelledby="ticket-list-heading">
       <Container direction="column" align="stretch" className="ticket-list-page__content">
         <header>
-          <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
+          <Heading fontStyle="Medium" id="ticket-list-heading">티켓 목록</Heading>
           <Body fontColor="secondary">고객 문의를 검색하고 처리 상태를 확인하세요.</Body>
         </header>
 
-        <section aria-labelledby="ticket-filter-heading">
-          <h2 id="ticket-filter-heading" className="ticket-list-page__section-title">티켓 검색 및 필터</h2>
+        <section className="ticket-list-page__filter-panel" aria-labelledby="ticket-filter-heading">
+          <Heading fontStyle="Small" id="ticket-filter-heading">티켓 검색 및 필터</Heading>
           <div className="ticket-list-page__filters">
             <div>
               <label htmlFor="ticket-search" className="ticket-list-page__label">검색어</label>
@@ -137,10 +137,13 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
           </div>
         </section>
 
-        <section aria-labelledby="ticket-results-heading">
+        <section className="ticket-list-page__table-surface" aria-labelledby="ticket-results-heading">
           <div className="ticket-list-page__results-heading">
-            <h2 id="ticket-results-heading" className="ticket-list-page__section-title">검색 결과</h2>
-            <p aria-live="polite">{selectedTicketIds.size}건 선택됨</p>
+            <Heading fontStyle="Small" id="ticket-results-heading">검색 결과</Heading>
+            <Body fontColor="secondary" className="ticket-list-page__result-summary">
+              <span>{filteredTickets.length}건</span>
+              <span aria-live="polite">{selectedTicketIds.size}건 선택됨</span>
+            </Body>
           </div>
 
           {loadState === "loading" ? (
@@ -159,68 +162,70 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
             </div>
           ) : (
             <>
-              <table className="ticket-list-page__table">
-                <thead>
-                  <tr>
-                    <th scope="col">
-                      <Checkbox
-                        id="select-current-page"
-                        value=""
-                        checked={areCurrentPageTicketsSelected}
-                        aria-label="현재 페이지 티켓 전체 선택"
-                        onChange={() => setSelectedTicketIds((currentSelection) => togglePageSelection(
-                          currentSelection,
-                          currentPageTickets,
-                          !areCurrentPageTicketsSelected,
-                        ))}
-                      />
-                    </th>
-                    <th scope="col">티켓 번호</th>
-                    <th scope="col">제목</th>
-                    <th scope="col">고객</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">담당자</th>
-                    <th scope="col">최종 업데이트</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {currentPageTickets.map((ticket) => {
-                    const assignee = assignees.find(({ id }) => id === ticket.assigneeId);
+              <div className="ticket-list-page__table-scroll">
+                <table className="ticket-list-page__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <Checkbox
+                          id="select-current-page"
+                          value=""
+                          checked={areCurrentPageTicketsSelected}
+                          aria-label="현재 페이지 티켓 전체 선택"
+                          onChange={() => setSelectedTicketIds((currentSelection) => togglePageSelection(
+                            currentSelection,
+                            currentPageTickets,
+                            !areCurrentPageTicketsSelected,
+                          ))}
+                        />
+                      </th>
+                      <th scope="col">티켓 번호</th>
+                      <th scope="col">제목</th>
+                      <th scope="col">고객</th>
+                      <th scope="col">상태</th>
+                      <th scope="col">담당자</th>
+                      <th scope="col">최종 업데이트</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentPageTickets.map((ticket) => {
+                      const assignee = assignees.find(({ id }) => id === ticket.assigneeId);
 
-                    return (
-                      <tr key={ticket.id}>
-                        <td>
-                          <Checkbox
-                            id={`select-${ticket.id}`}
-                            value=""
-                            checked={selectedTicketIds.has(ticket.id)}
-                            aria-label={`${ticket.id} 선택`}
-                            onChange={() => setSelectedTicketIds((currentSelection) => togglePageSelection(
-                              currentSelection,
-                              [ticket],
-                              !currentSelection.has(ticket.id),
-                            ))}
-                          />
-                        </td>
-                        <td>{ticket.id}</td>
-                        <td>
-                          <Button
-                            text={ticket.subject}
-                            property="outlined"
-                            aria-label={`${ticket.id} ${ticket.subject} 열기`}
-                            disabled={!onTicketOpen}
-                            onClick={() => onTicketOpen?.(ticket.id)}
-                          />
-                        </td>
-                        <td>{ticket.customerName}</td>
-                        <td>{ticketStatusLabels[ticket.status]}</td>
-                        <td>{assignee?.name ?? "미배정"}</td>
-                        <td>{formatUpdatedAt(ticket.updatedAt)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                      return (
+                        <tr key={ticket.id}>
+                          <td>
+                            <Checkbox
+                              id={`select-${ticket.id}`}
+                              value=""
+                              checked={selectedTicketIds.has(ticket.id)}
+                              aria-label={`${ticket.id} 선택`}
+                              onChange={() => setSelectedTicketIds((currentSelection) => togglePageSelection(
+                                currentSelection,
+                                [ticket],
+                                !currentSelection.has(ticket.id),
+                              ))}
+                            />
+                          </td>
+                          <td>{ticket.id}</td>
+                          <td>
+                            <Button
+                              text={ticket.subject}
+                              property="outlined"
+                              aria-label={`${ticket.id} ${ticket.subject} 열기`}
+                              disabled={!onTicketOpen}
+                              onClick={() => onTicketOpen?.(ticket.id)}
+                            />
+                          </td>
+                          <td>{ticket.customerName}</td>
+                          <td>{ticketStatusLabels[ticket.status]}</td>
+                          <td>{assignee?.name ?? "미배정"}</td>
+                          <td>{formatUpdatedAt(ticket.updatedAt)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
 
               {totalPageCount > 1 && (
                 <nav aria-label="티켓 페이지네이션" className="ticket-list-page__pagination">

@@ -7,6 +7,15 @@ import { TicketListPage } from "./TicketListPage";
 expect.extend(toHaveNoViolations);
 
 describe("TicketListPage", () => {
+  it("groups filters and ticket results into distinct named regions", () => {
+    render(<TicketListPage />);
+
+    expect(screen.getByRole("region", { name: "티켓 검색 및 필터" }))
+      .toHaveClass("ticket-list-page__filter-panel");
+    expect(screen.getByRole("region", { name: "검색 결과" }))
+      .toHaveClass("ticket-list-page__table-surface");
+  });
+
   it("filters visible tickets when an operator searches by keyword", async () => {
     const user = userEvent.setup();
 
