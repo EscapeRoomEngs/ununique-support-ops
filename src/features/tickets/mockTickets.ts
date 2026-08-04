@@ -6,7 +6,7 @@ export const assignees: Assignee[] = [
   { id: "soyeon", name: "이소연" },
 ];
 
-export const tickets: Ticket[] = [
+const baseTickets: Array<Omit<Ticket, "message" | "customer" | "history">> = [
   { id: "TKT-1001", subject: "결제 내역 확인 요청", customerName: "주식회사 유니크", status: "new", assigneeId: "jiyun", updatedAt: "2026-08-03T09:10:00+09:00" },
   { id: "TKT-1002", subject: "로그인 오류 문의", customerName: "스튜디오 알파", status: "in_progress", assigneeId: "minsu", updatedAt: "2026-08-03T08:45:00+09:00" },
   { id: "TKT-1003", subject: "권한 변경 요청", customerName: "베타 컴퍼니", status: "waiting_customer", assigneeId: "jiyun", updatedAt: "2026-08-02T17:20:00+09:00" },
@@ -20,3 +20,26 @@ export const tickets: Ticket[] = [
   { id: "TKT-1011", subject: "서비스 해지 문의", customerName: "제타 주식회사", status: "waiting_customer", assigneeId: "minsu", updatedAt: "2026-07-31T17:40:00+09:00" },
   { id: "TKT-1012", subject: "보안 정책 문의", customerName: "코어 네트웍스", status: "resolved", assigneeId: "soyeon", updatedAt: "2026-07-31T15:05:00+09:00" },
 ];
+
+const planNames = ["Growth", "Business", "Enterprise"];
+
+export const tickets: Ticket[] = baseTickets.map((ticket, index) => ({
+  ...ticket,
+  message: ticket.id === "TKT-1001"
+    ? "결제 내역을 확인하고 싶습니다."
+    : `${ticket.subject} 관련 지원을 요청합니다.`,
+  customer: {
+    organizationName: ticket.customerName,
+    contactName: `${ticket.customerName} 운영 담당자`,
+    email: `support-${ticket.id.toLowerCase()}@example.com`,
+    planName: planNames[index % planNames.length],
+  },
+  history: [
+    {
+      id: `${ticket.id}-received`,
+      message: "고객 문의가 접수되었습니다.",
+      actorName: "시스템",
+      createdAt: ticket.updatedAt,
+    },
+  ],
+}));

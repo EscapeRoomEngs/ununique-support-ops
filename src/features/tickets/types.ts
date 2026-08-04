@@ -12,6 +12,20 @@ export interface Assignee {
   name: string;
 }
 
+export interface Customer {
+  organizationName: string;
+  contactName: string;
+  email: string;
+  planName: string;
+}
+
+export interface TicketHistoryItem {
+  id: string;
+  message: string;
+  actorName: string;
+  createdAt: string;
+}
+
 export interface Ticket {
   id: string;
   subject: string;
@@ -19,6 +33,9 @@ export interface Ticket {
   status: TicketStatus;
   assigneeId: string;
   updatedAt: string;
+  message: string;
+  customer: Customer;
+  history: TicketHistoryItem[];
 }
 
 export interface TicketFilters {
