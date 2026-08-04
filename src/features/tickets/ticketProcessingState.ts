@@ -7,12 +7,30 @@ export interface TicketUpdate {
   reply: string;
 }
 
+function getDirectionParticle(word: string): "로" | "으로" {
+  const lastCharacter = word.at(-1);
+
+  if (!lastCharacter) {
+    return "으로";
+  }
+
+  const syllableIndex = (lastCharacter.codePointAt(0) ?? 0) - 0xac00;
+
+  if (syllableIndex < 0 || syllableIndex >= 11172) {
+    return "으로";
+  }
+
+  const finalConsonantIndex = syllableIndex % 28;
+
+  return finalConsonantIndex === 0 || finalConsonantIndex === 8 ? "로" : "으로";
+}
+
 export function applyTicketUpdate(ticket: Ticket, update: TicketUpdate, updatedAt: string): Ticket {
   const history = [...ticket.history];
 
   if (ticket.status !== update.status) {
     const statusName = ticketStatusLabels[update.status];
-    const statusWithParticle = update.status === "new" ? `${statusName}로` : `${statusName}으로`;
+    const statusWithParticle = `${statusName}${getDirectionParticle(statusName)}`;
 
     history.unshift({
       id: `${ticket.id}-status-${updatedAt}`,
