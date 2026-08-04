@@ -3,6 +3,7 @@ import {
   Button,
   Container,
   Heading,
+  Title,
 } from "@escaperoomengs/ununique-design-system-web";
 import { useState } from "react";
 import { assignees, tickets as mockTickets } from "../tickets/mockTickets";
@@ -48,25 +49,47 @@ export function DashboardPage({
       </header>
 
       {loadState === "loading" ? (
-        <div role="status" className="dashboard-page__state">
+        <Container
+          direction="column"
+          align="flex-start"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="status"
+          className="dashboard-page__state"
+        >
           <Body>대시보드를 불러오는 중입니다.</Body>
-        </div>
+        </Container>
       ) : loadState === "error" ? (
-        <div role="status" className="dashboard-page__state">
+        <Container
+          direction="column"
+          align="flex-start"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="status"
+          className="dashboard-page__state"
+        >
           <Body>대시보드를 불러올 수 없습니다. 다시 시도해 주세요.</Body>
           <Button text="다시 시도" property="outlined" onClick={() => setLoadState("ready")} />
-        </div>
+        </Container>
       ) : (
         <>
-          <section
+          <Container
+            direction="column"
+            align="stretch"
+            spacing={16}
+            bgColor="primary"
+            borderColor="default"
+            radius={8}
+            role="region"
             className="dashboard-page__summary-section"
             aria-labelledby="ticket-status-summary-heading"
           >
             <Heading
-              fontStyle="Small"
-              role="heading"
-              aria-level={2}
-              className="ticket-list-page__section-heading"
+              fontStyle="Medium"
               id="ticket-status-summary-heading"
             >
               상태별 티켓
@@ -78,32 +101,41 @@ export function DashboardPage({
                   direction="column"
                   align="stretch"
                   spacing={8}
+                  bgColor="primary"
+                  borderColor="default"
+                  radius={8}
                   className="dashboard-page__summary-card"
                 >
                   <Body fontColor="secondary">{ticketStatusLabels[status]}</Body>
-                  <strong>{statusCounts[status]}건</strong>
+                  <Title fontStyle="Large" role="presentation">
+                    {statusCounts[status]}건
+                  </Title>
                 </Container>
               ))}
             </div>
-          </section>
+          </Container>
 
-          <section
+          <Container
+            direction="column"
+            align="stretch"
+            spacing={16}
+            bgColor="primary"
+            borderColor="default"
+            radius={8}
+            role="region"
             className="dashboard-page__pending-section"
             aria-labelledby="pending-ticket-heading"
           >
             <Heading
-              fontStyle="Small"
-              role="heading"
-              aria-level={2}
-              className="ticket-list-page__section-heading"
+              fontStyle="Medium"
               id="pending-ticket-heading"
             >
               처리 대기 티켓
             </Heading>
             {pendingTickets.length === 0 ? (
-              <div role="status" className="dashboard-page__state">
+              <Container direction="column" align="flex-start" spacing={16} role="status">
                 <Body>처리 대기 티켓이 없습니다.</Body>
-              </div>
+              </Container>
             ) : (
               <div className="dashboard-page__table-scroll">
                 <table className="ticket-list-page__table">
@@ -144,7 +176,7 @@ export function DashboardPage({
                 </table>
               </div>
             )}
-          </section>
+          </Container>
         </>
       )}
     </section>

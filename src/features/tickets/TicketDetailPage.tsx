@@ -5,6 +5,7 @@ import {
   Dialog,
   Dropdown,
   Heading,
+  Label,
   TextField,
   type DropdownOption,
 } from "@escaperoomengs/ununique-design-system-web";
@@ -61,13 +62,22 @@ export function TicketDetailPage({
           spacing={24}
           className="ticket-detail-page__content"
         >
-          <div role="status" className="ticket-detail-page__state">
+          <Container
+            direction="column"
+            align="flex-start"
+            spacing={16}
+            bgColor="primary"
+            borderColor="default"
+            radius={8}
+            role="status"
+            className="ticket-detail-page__state"
+          >
             <Body>{message}</Body>
             {loadState === "error" ? (
               <Button text="다시 시도" property="outlined" onClick={() => setLoadState("ready")} />
             ) : null}
             <Button text="티켓 목록으로 돌아가기" property="outlined" onClick={onBackToList} />
-          </div>
+          </Container>
         </Container>
       </section>
     );
@@ -106,25 +116,39 @@ export function TicketDetailPage({
           <Button text="티켓 목록으로 돌아가기" property="outlined" onClick={onBackToList} />
         </header>
 
-        <section className="ticket-detail-page__section" aria-labelledby="ticket-message-heading">
+        <Container
+          direction="column"
+          align="stretch"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="region"
+          className="ticket-detail-page__section"
+          aria-labelledby="ticket-message-heading"
+        >
           <Heading
-            fontStyle="Small"
-            role="heading"
-            aria-level={2}
-            className="ticket-list-page__section-heading"
+            fontStyle="Medium"
             id="ticket-message-heading"
           >
             문의 내용
           </Heading>
           <Body>{ticket.message}</Body>
-        </section>
+        </Container>
 
-        <section className="ticket-detail-page__section" aria-labelledby="ticket-customer-heading">
+        <Container
+          direction="column"
+          align="stretch"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="region"
+          className="ticket-detail-page__section"
+          aria-labelledby="ticket-customer-heading"
+        >
           <Heading
-            fontStyle="Small"
-            role="heading"
-            aria-level={2}
-            className="ticket-list-page__section-heading"
+            fontStyle="Medium"
             id="ticket-customer-heading"
           >
             고객 정보
@@ -135,14 +159,21 @@ export function TicketDetailPage({
             <div><dt>이메일</dt><dd>{ticket.customer.email}</dd></div>
             <div><dt>요금제</dt><dd>{ticket.customer.planName}</dd></div>
           </dl>
-        </section>
+        </Container>
 
-        <section className="ticket-detail-page__section" aria-labelledby="ticket-processing-heading">
+        <Container
+          direction="column"
+          align="stretch"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="region"
+          className="ticket-detail-page__section"
+          aria-labelledby="ticket-processing-heading"
+        >
           <Heading
-            fontStyle="Small"
-            role="heading"
-            aria-level={2}
-            className="ticket-list-page__section-heading"
+            fontStyle="Medium"
             id="ticket-processing-heading"
           >
             티켓 처리
@@ -167,22 +198,33 @@ export function TicketDetailPage({
               />
             </fieldset>
             <div className="ticket-detail-page__processing-field">
-              <label htmlFor="ticket-reply" className="ticket-list-page__label">답변</label>
-              <TextField id="ticket-reply" aria-label="답변" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
+              <Label htmlFor="ticket-reply" fontColor="secondary">답변</Label>
+              <TextField id="ticket-reply" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
             </div>
             <div className="ticket-detail-page__processing-actions">
               <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
-              {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}
+              {isUpdated ? (
+                <Body role="status">
+                  티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.
+                </Body>
+              ) : null}
             </div>
           </div>
-        </section>
+        </Container>
 
-        <section className="ticket-detail-page__section" aria-labelledby="ticket-history-heading">
+        <Container
+          direction="column"
+          align="stretch"
+          spacing={16}
+          bgColor="primary"
+          borderColor="default"
+          radius={8}
+          role="region"
+          className="ticket-detail-page__section"
+          aria-labelledby="ticket-history-heading"
+        >
           <Heading
-            fontStyle="Small"
-            role="heading"
-            aria-level={2}
-            className="ticket-list-page__section-heading"
+            fontStyle="Medium"
             id="ticket-history-heading"
           >
             처리 이력
@@ -195,7 +237,7 @@ export function TicketDetailPage({
               </li>
             ))}
           </ol>
-        </section>
+        </Container>
       </Container>
       {isConfirming ? (
         <Dialog

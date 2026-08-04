@@ -33,6 +33,8 @@ describe("DashboardPage", () => {
   it("keeps the pending table inside the dashboard scroll surface", () => {
     render(<DashboardPage />);
 
+    expect(screen.getByRole("region", { name: "처리 대기 티켓" }))
+      .toContainElement(screen.getByRole("table"));
     expect(screen.getByRole("table").parentElement)
       .toHaveClass("dashboard-page__table-scroll");
   });
