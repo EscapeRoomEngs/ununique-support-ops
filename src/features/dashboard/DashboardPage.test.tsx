@@ -24,6 +24,12 @@ describe("DashboardPage", () => {
     expect(onTicketOpen).toHaveBeenCalledWith("TKT-1001");
   });
 
+  it("disables a pending ticket link when no detail action is supplied", () => {
+    render(<DashboardPage />);
+
+    expect(screen.getByRole("button", { name: "TKT-1001 결제 내역 확인 요청 열기" })).toBeDisabled();
+  });
+
   it("announces loading while the dashboard data is unavailable", () => {
     render(<DashboardPage initialLoadState="loading" />);
 

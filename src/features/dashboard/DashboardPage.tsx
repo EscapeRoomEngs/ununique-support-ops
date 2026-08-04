@@ -100,6 +100,7 @@ export function DashboardPage({
                             text={ticket.subject}
                             property="outlined"
                             aria-label={`${ticket.id} ${ticket.subject} 열기`}
+                            disabled={!onTicketOpen}
                             onClick={() => onTicketOpen?.(ticket.id)}
                           />
                         </td>
