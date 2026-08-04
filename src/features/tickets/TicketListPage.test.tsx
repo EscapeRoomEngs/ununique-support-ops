@@ -30,10 +30,13 @@ describe("TicketListPage", () => {
     render(<TicketListPage />);
 
     expect(screen.getByRole("heading", { name: "티켓 목록", level: 1 })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "티켓 검색 및 필터" }).tagName)
+      .toBe("H2");
     expect(screen.getByRole("heading", { name: "티켓 검색 및 필터", level: 2 }))
-      .toHaveClass("ticket-list-page__section-heading");
+      .toBeVisible();
     expect(screen.getByRole("heading", { name: "검색 결과", level: 2 }))
-      .toHaveClass("ticket-list-page__section-heading");
+      .toBeVisible();
+    expect(screen.getByLabelText("검색어")).toHaveAttribute("id", "ticket-search");
   });
 
   it("filters tickets when an operator selects New with the keyboard", async () => {

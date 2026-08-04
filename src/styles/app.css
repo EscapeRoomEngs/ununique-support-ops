@@ -15,24 +15,6 @@ input {
   font: inherit;
 }
 
-.ticket-list-page {
-  min-height: 100vh;
-}
-
-.ticket-list-page__content {
-  min-width: 0;
-}
-
-.ticket-list-page__filter-panel,
-.ticket-list-page__table-surface {
-  display: grid;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 6);
-  background: var(--color-uui-surface-primary);
-  border: 1px solid var(--color-uui-border-default);
-  border-radius: var(--uui-radius-lg);
-}
-
 .ticket-list-page__filters {
   display: flex;
   flex-wrap: nowrap;
@@ -66,21 +48,6 @@ input {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-}
-
-.ticket-list-page__section-heading {
-  margin: 0;
-}
-
-.ticket-list-page__section-title {
-  margin: 0 0 calc(var(--spacing) * 3);
-  font-size: inherit;
-}
-
-.ticket-list-page__label {
-  display: block;
-  margin-bottom: calc(var(--spacing) * 2);
-  color: var(--color-uui-text-secondary);
 }
 
 .ticket-list-page__results-heading {
@@ -118,18 +85,6 @@ input {
 
 .ticket-list-page__table th {
   color: var(--color-uui-text-secondary);
-}
-
-.ticket-list-page__empty-state {
-  display: grid;
-  justify-items: start;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 6);
-  background: var(--color-uui-surface-primary);
-}
-
-.ticket-list-page__pagination {
-  margin-top: calc(var(--spacing) * 6);
 }
 
 .app-shell {
@@ -288,11 +243,6 @@ input {
 
   .ticket-list-page__filter-reset {
     align-self: flex-start;
-  }
-
-  .ticket-list-page__filter-panel,
-  .ticket-list-page__table-surface {
-    padding: calc(var(--spacing) * 4);
   }
 
   .ticket-list-page__results-heading {
