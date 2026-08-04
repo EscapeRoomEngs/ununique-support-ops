@@ -13,7 +13,10 @@ body {
 .ticket-list-page__table-surface,
 .dashboard-page__summary-section,
 .dashboard-page__pending-section,
-.ticket-detail-page__section {
+.dashboard-page__state,
+.dashboard-page__summary-card,
+.ticket-detail-page__section,
+.ticket-detail-page__state {
   padding: calc(var(--spacing) * 6);
 }
 
