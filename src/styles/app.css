@@ -130,14 +130,6 @@ input {
   padding: calc(var(--spacing) * 6);
 }
 
-.ticket-detail-placeholder {
-  display: grid;
-  justify-items: start;
-  gap: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 6);
-  background: var(--color-uui-surface-primary);
-}
-
 .ticket-detail-page__content {
   box-sizing: border-box;
   max-width: 80rem;
