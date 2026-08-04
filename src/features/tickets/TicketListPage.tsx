@@ -12,7 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { assignees, tickets } from "./mockTickets";
 import { filterTickets, getPage, togglePageSelection } from "./ticketListState";
-import type { TicketFilters, TicketStatus } from "./types";
+import { ticketStatusLabels, type TicketFilters, type TicketStatus } from "./types";
 
 const pageSize = 5;
 
@@ -28,16 +28,9 @@ interface TicketListPageProps {
   initialLoadState?: TicketListLoadState;
 }
 
-const statusLabels: Record<TicketStatus, string> = {
-  new: "신규",
-  in_progress: "처리 중",
-  waiting_customer: "고객 응답 대기",
-  resolved: "처리 완료",
-};
-
 const statusOptions = [
   { id: "all", name: "전체 상태" },
-  ...Object.entries(statusLabels).map(([id, name]) => ({ id, name })),
+  ...Object.entries(ticketStatusLabels).map(([id, name]) => ({ id, name })),
 ];
 
 const assigneeOptions: DropdownOption[] = [
@@ -88,10 +81,10 @@ export function TicketListPage({ initialLoadState = "ready" }: TicketListPagePro
   }
 
   return (
-    <main className="uui-root ticket-list-page">
+    <section className="ticket-list-page" aria-labelledby="ticket-list-heading">
       <Container direction="column" align="stretch" className="ticket-list-page__content">
         <header>
-          <Heading fontStyle="Large">티켓 목록</Heading>
+          <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
           <Body fontColor="secondary">고객 문의를 검색하고 처리 상태를 확인하세요.</Body>
         </header>
 
@@ -210,7 +203,7 @@ export function TicketListPage({ initialLoadState = "ready" }: TicketListPagePro
                         <td>{ticket.id}</td>
                         <td>{ticket.subject}</td>
                         <td>{ticket.customerName}</td>
-                        <td>{statusLabels[ticket.status]}</td>
+                        <td>{ticketStatusLabels[ticket.status]}</td>
                         <td>{assignee?.name ?? "미배정"}</td>
                         <td>{formatUpdatedAt(ticket.updatedAt)}</td>
                       </tr>
@@ -232,6 +225,6 @@ export function TicketListPage({ initialLoadState = "ready" }: TicketListPagePro
           )}
         </section>
       </Container>
-    </main>
+    </section>
   );
 }
