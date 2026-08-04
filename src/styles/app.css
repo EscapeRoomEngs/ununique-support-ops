@@ -137,3 +137,56 @@ input {
   padding: calc(var(--spacing) * 6);
   background: var(--color-uui-surface-primary);
 }
+
+.ticket-detail-page__content {
+  box-sizing: border-box;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: calc(var(--spacing) * 8);
+}
+
+.ticket-detail-page__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ticket-detail-page__customer-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+}
+
+.ticket-detail-page__customer-list div,
+.ticket-detail-page__history li {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 4);
+  background: var(--color-uui-surface-primary);
+}
+
+.ticket-detail-page__customer-list dt {
+  color: var(--color-uui-text-secondary);
+}
+
+.ticket-detail-page__customer-list dd {
+  margin: 0;
+}
+
+.ticket-detail-page__history {
+  display: grid;
+  gap: calc(var(--spacing) * 4);
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
+}
+
+.ticket-detail-page__state {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6);
+  background: var(--color-uui-surface-primary);
+}
