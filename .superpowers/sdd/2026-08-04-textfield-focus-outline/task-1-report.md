@@ -13,7 +13,7 @@
 
 - `npm test -- TicketListPage.test.tsx TicketDetailPage.test.tsx` — 2 files, 21 tests passed both after adding the focus assertions and after the CSS-only visual change. Existing keyboard focus behavior was already present, as expected for a styling fix.
 - `npm run lint` — passed.
-- `npm run test` — 9 files, 45 tests passed.
+- `npm run test` — 9 files, 46 tests passed after the clear-action regression test was added.
 - `npm run build` — passed (`tsc -b && vite build`).
 
 JSDOM does not calculate `:focus-visible` styles, so the automated tests intentionally protect the fields' keyboard focus and retain existing axe coverage instead of asserting visual CSS.
@@ -38,6 +38,13 @@ The initial browser check found the `input` retained its browser-native `2px ins
   - `#ticket-reply`: focused by Tab navigation from the status control; input border `0px none rgb(35, 37, 39)`, wrapper border `1px solid rgb(255, 64, 83)`, wrapper outline `none 3px`.
 
 Both screenshots showed only the single DS pink wrapper border; the black inset input border was absent.
+
+## Clear-action focus follow-up
+
+- Updated the two wrapper outline-suppression predicates from `:has(input:focus-visible)` to `:has(:focus-visible)` so they match the design system wrapper condition when the clear action receives keyboard focus.
+- Kept `border: 0` restricted to the two input selectors; the clear button retains its own design-system focus indicator.
+- Added a keyboard regression test that enters a non-empty reply and tabs to the `입력 지우기` button.
+- Chrome follow-up: a non-empty `#ticket-reply` tabbed to `입력 지우기`, which received its own visible focus indicator. The wrapper matched `:has(:focus-visible)` while its outline remained `none`; `#ticket-reply` retained `border: 0` and, after Shift+Tab, the DS pink wrapper border was the only input focus treatment.
 
 ## Files and commit
 

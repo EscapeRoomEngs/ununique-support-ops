@@ -31,6 +31,16 @@ describe("TicketDetailPage", () => {
     expect(reply).toHaveFocus();
   });
 
+  it("moves keyboard focus from a non-empty reply to its clear action", async () => {
+    const user = userEvent.setup();
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    await user.type(screen.getByRole("textbox", { name: "답변" }), "확인 중입니다.");
+    await user.tab();
+
+    expect(screen.getByRole("button", { name: "입력 지우기" })).toHaveFocus();
+  });
+
   it("returns to the ticket list when the return action is selected", async () => {
     const onBackToList = vi.fn();
     const user = userEvent.setup();
