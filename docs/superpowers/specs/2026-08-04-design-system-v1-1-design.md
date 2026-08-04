@@ -19,7 +19,7 @@ Upgrade the support operations pilot to `@escaperoomengs/ununique-design-system-
 
 ## Architecture
 
-`main.tsx` remains the app composition boundary and declares the Red `ThemeProvider` around `App`. The existing root package imports remain unchanged. App-level and ticket-list tests use Testing Library `userEvent.keyboard` to exercise the public TabBar and Dropdown behavior supplied by 1.1.0.
+`main.tsx` remains the bootstrap entrypoint. `App` declares the Red `ThemeProvider` around `AppShell`, making the theme boundary observable in existing app-level tests. The existing root package imports remain unchanged. App-level and ticket-list tests use Testing Library `userEvent.keyboard` to exercise the public TabBar and Dropdown behavior supplied by 1.1.0.
 
 The work is implemented on `feature/design-system-v1-1`, a sibling stacked branch based on `feature/ticket-list`, so it can be reviewed independently of ticket processing.
 
