@@ -73,7 +73,13 @@ export function DashboardPage({
             </Heading>
             <div className="dashboard-page__summary-grid">
               {statusOrder.map((status) => (
-                <Container key={status} direction="column" align="stretch" className="dashboard-page__summary-card">
+                <Container
+                  key={status}
+                  direction="column"
+                  align="stretch"
+                  spacing={8}
+                  className="dashboard-page__summary-card"
+                >
                   <Body fontColor="secondary">{ticketStatusLabels[status]}</Body>
                   <strong>{statusCounts[status]}건</strong>
                 </Container>
@@ -99,42 +105,44 @@ export function DashboardPage({
                 <Body>처리 대기 티켓이 없습니다.</Body>
               </div>
             ) : (
-              <table className="ticket-list-page__table">
-                <thead>
-                  <tr>
-                    <th scope="col">티켓 번호</th>
-                    <th scope="col">제목</th>
-                    <th scope="col">고객</th>
-                    <th scope="col">상태</th>
-                    <th scope="col">담당자</th>
-                    <th scope="col">최종 업데이트</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pendingTickets.map((ticket) => {
-                    const assignee = assignees.find(({ id }) => id === ticket.assigneeId);
+              <div className="dashboard-page__table-scroll">
+                <table className="ticket-list-page__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">티켓 번호</th>
+                      <th scope="col">제목</th>
+                      <th scope="col">고객</th>
+                      <th scope="col">상태</th>
+                      <th scope="col">담당자</th>
+                      <th scope="col">최종 업데이트</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pendingTickets.map((ticket) => {
+                      const assignee = assignees.find(({ id }) => id === ticket.assigneeId);
 
-                    return (
-                      <tr key={ticket.id}>
-                        <td>{ticket.id}</td>
-                        <td>
-                          <Button
-                            text={ticket.subject}
-                            property="outlined"
-                            aria-label={`${ticket.id} ${ticket.subject} 열기`}
-                            disabled={!onTicketOpen}
-                            onClick={() => onTicketOpen?.(ticket.id)}
-                          />
-                        </td>
-                        <td>{ticket.customerName}</td>
-                        <td>{ticketStatusLabels[ticket.status]}</td>
-                        <td>{assignee?.name ?? "미배정"}</td>
-                        <td>{formatUpdatedAt(ticket.updatedAt)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                      return (
+                        <tr key={ticket.id}>
+                          <td>{ticket.id}</td>
+                          <td>
+                            <Button
+                              text={ticket.subject}
+                              property="outlined"
+                              aria-label={`${ticket.id} ${ticket.subject} 열기`}
+                              disabled={!onTicketOpen}
+                              onClick={() => onTicketOpen?.(ticket.id)}
+                            />
+                          </td>
+                          <td>{ticket.customerName}</td>
+                          <td>{ticketStatusLabels[ticket.status]}</td>
+                          <td>{assignee?.name ?? "미배정"}</td>
+                          <td>{formatUpdatedAt(ticket.updatedAt)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             )}
           </section>
         </>

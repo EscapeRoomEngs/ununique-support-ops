@@ -6,4 +6,4 @@
 
 ## Responsive breakpoint token unavailable
 
-The package exposes spacing and radius tokens but no breakpoint token or responsive container API. The ticket-list page uses the single `@media (max-width: 48rem)` breakpoint to reduce existing token-based padding on compact viewports; its filter layout itself uses intrinsic CSS grid sizing from the spacing token, and its table uses `max-content` rather than a literal width. Expose responsive breakpoint tokens or container-query APIs so consumer applications can keep all responsive thresholds inside the design system.
+The package exposes spacing and radius tokens but no breakpoint token or responsive container API. The support console uses the single `@media (max-width: 48rem)` breakpoint to reduce the shared app-shell inset and stack screen-specific grids and filters on compact viewports; layout spacing remains token-based, and responsive tables use `max-content` rather than a literal width. Expose responsive breakpoint tokens or container-query APIs so consumer applications can keep all responsive thresholds inside the design system.

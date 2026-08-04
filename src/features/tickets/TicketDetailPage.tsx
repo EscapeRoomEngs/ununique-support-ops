@@ -55,7 +55,12 @@ export function TicketDetailPage({
 
     return (
       <section className="uui-root ticket-detail-page">
-        <Container direction="column" align="stretch" className="ticket-detail-page__content">
+        <Container
+          direction="column"
+          align="stretch"
+          spacing={24}
+          className="ticket-detail-page__content"
+        >
           <div role="status" className="ticket-detail-page__state">
             <Body>{message}</Body>
             {loadState === "error" ? (
@@ -87,7 +92,12 @@ export function TicketDetailPage({
 
   return (
     <section className="uui-root ticket-detail-page" aria-labelledby="ticket-detail-heading">
-      <Container direction="column" align="stretch" className="ticket-detail-page__content">
+      <Container
+        direction="column"
+        align="stretch"
+        spacing={24}
+        className="ticket-detail-page__content"
+      >
         <header className="ticket-detail-page__header">
           <div>
             <Heading fontStyle="Large" id="ticket-detail-heading">{ticket.subject}</Heading>

@@ -63,6 +63,9 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
   const currentPageTickets = getPage(filteredTickets, currentPage, pageSize);
   const areCurrentPageTicketsSelected = currentPageTickets.length > 0
     && currentPageTickets.every((ticket) => selectedTicketIds.has(ticket.id));
+  const hasActiveFilters = Boolean(
+    filters.keyword || filters.status !== "all" || filters.assigneeId !== "all",
+  );
 
   function updateFilters(nextFilters: TicketFilters) {
     const visibleTicketIds = new Set(
@@ -84,7 +87,12 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
 
   return (
     <section className="uui-root ticket-list-page" aria-labelledby="ticket-list-heading">
-      <Container direction="column" align="stretch" className="ticket-list-page__content">
+      <Container
+        direction="column"
+        align="stretch"
+        spacing={24}
+        className="ticket-list-page__content"
+      >
         <header>
           <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
           <Body fontColor="secondary">고객 문의를 검색하고 처리 상태를 확인하세요.</Body>
@@ -101,7 +109,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
             티켓 검색 및 필터
           </Heading>
           <div className="ticket-list-page__filters">
-            <div>
+            <div className="ticket-list-page__filter-search">
               <label htmlFor="ticket-search" className="ticket-list-page__label">검색어</label>
               <TextField
                 id="ticket-search"
@@ -113,7 +121,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               />
             </div>
 
-            <fieldset className="ticket-list-page__filter-group">
+            <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
               <legend className="ticket-list-page__label">상태</legend>
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
@@ -126,7 +134,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               />
             </fieldset>
 
-            <fieldset className="ticket-list-page__filter-group">
+            <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
               <legend className="ticket-list-page__label">담당자</legend>
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
@@ -139,8 +147,13 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               />
             </fieldset>
 
-            {filteredTickets.length > 0 && (filters.keyword || filters.status !== "all" || filters.assigneeId !== "all") && (
-              <Button text="필터 초기화" property="outlined" onClick={resetFilters} />
+            {hasActiveFilters && (
+              <Button
+                text="필터 초기화"
+                property="outlined"
+                className="ticket-list-page__filter-reset"
+                onClick={resetFilters}
+              />
             )}
           </div>
         </section>
@@ -174,7 +187,6 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
           ) : filteredTickets.length === 0 ? (
             <div role="status" className="ticket-list-page__empty-state">
               <Body>조건에 맞는 티켓이 없습니다.</Body>
-              <Button text="필터 초기화" property="outlined" onClick={resetFilters} />
             </div>
           ) : (
             <>

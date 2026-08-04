@@ -10,10 +10,20 @@ describe("TicketListPage", () => {
   it("groups filters and ticket results into distinct named regions", () => {
     render(<TicketListPage />);
 
-    expect(screen.getByRole("region", { name: "티켓 검색 및 필터" }))
-      .toHaveClass("ticket-list-page__filter-panel");
+    const filterRegion = screen.getByRole("region", { name: "티켓 검색 및 필터" });
+    const searchField = screen.getByRole("textbox", { name: "티켓 검색" });
+
+    expect(filterRegion).toHaveClass("ticket-list-page__filter-panel");
+    expect(searchField.closest(".ticket-list-page__filter-search"))
+      .toHaveClass("ticket-list-page__filter-search");
+    expect(within(filterRegion).getByRole("group", { name: "상태" }))
+      .toHaveClass("ticket-list-page__filter-control");
+    expect(within(filterRegion).getByRole("group", { name: "담당자" }))
+      .toHaveClass("ticket-list-page__filter-control");
     expect(screen.getByRole("region", { name: "검색 결과" }))
       .toHaveClass("ticket-list-page__table-surface");
+    expect(document.querySelector(".ticket-list-page__content"))
+      .toHaveStyle({ gap: "24px" });
   });
 
   it("keeps a level-one page heading and level-two section headings", () => {
@@ -108,7 +118,10 @@ describe("TicketListPage", () => {
     await user.type(screen.getByRole("textbox", { name: "티켓 검색" }), "없는 문의");
 
     expect(screen.getByRole("status")).toHaveTextContent("조건에 맞는 티켓이 없습니다");
-    await user.click(screen.getByRole("button", { name: "필터 초기화" }));
+    const resetButton = screen.getByRole("button", { name: "필터 초기화" });
+    expect(resetButton).toHaveClass("ticket-list-page__filter-reset");
+    expect(resetButton.parentElement).toHaveClass("ticket-list-page__filters");
+    await user.click(resetButton);
     expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
   });
 

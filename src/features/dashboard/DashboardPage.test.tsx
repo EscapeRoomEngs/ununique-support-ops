@@ -16,6 +16,8 @@ describe("DashboardPage", () => {
     expect(summary).toHaveClass("dashboard-page__summary-section");
     expect(within(summary).getByText("신규")).toBeVisible();
     expect(within(summary).getAllByText("3건")).toHaveLength(4);
+    expect(summary.querySelector(".dashboard-page__summary-card"))
+      .toHaveStyle({ gap: "8px" });
   });
 
   it("opens a pending ticket through the supplied callback", async () => {
@@ -26,6 +28,13 @@ describe("DashboardPage", () => {
 
     await user.click(screen.getByRole("button", { name: "TKT-1001 결제 내역 확인 요청 열기" }));
     expect(onTicketOpen).toHaveBeenCalledWith("TKT-1001");
+  });
+
+  it("keeps the pending table inside the dashboard scroll surface", () => {
+    render(<DashboardPage />);
+
+    expect(screen.getByRole("table").parentElement)
+      .toHaveClass("dashboard-page__table-scroll");
   });
 
   it("disables a pending ticket link when no detail action is supplied", () => {

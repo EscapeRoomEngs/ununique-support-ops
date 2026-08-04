@@ -16,6 +16,8 @@ describe("TicketDetailPage", () => {
     expect(screen.getByText("결제 내역을 확인하고 싶습니다.")).toBeVisible();
     expect(screen.getByText("주식회사 유니크")).toBeVisible();
     expect(screen.getByRole("heading", { name: "처리 이력" })).toBeVisible();
+    expect(document.querySelector(".ticket-detail-page__content"))
+      .toHaveStyle({ gap: "24px" });
   });
 
   it("returns to the ticket list when the return action is selected", async () => {
