@@ -24,6 +24,7 @@
 - `src/app/App.tsx`: Own the selected in-memory screen and compose the application shell with feature pages.
 - `src/app/App.test.tsx`: Verify navigation between dashboard and ticket list, and dashboard accessibility in the assembled app.
 - `src/shared/layout/AppShell.tsx`: Screen-specific application layout that renders `TabBar` navigation and child content.
+- `src/shared/layout/AppShell.test.tsx`: Verify the shell navigation contract independently from feature pages.
 - `src/features/dashboard/dashboardState.ts`: Pure functions that derive status counts and actionable queue tickets.
 - `src/features/dashboard/dashboardState.test.ts`: Unit coverage for dashboard aggregation rules.
 - `src/features/dashboard/DashboardPage.tsx`: Dashboard content, deterministic load states, retry, and queue navigation callback.
@@ -103,11 +104,10 @@ git commit -m "feat: add dashboard ticket state"
 
 **Files:**
 - Create: `src/shared/layout/AppShell.tsx`
-- Modify: `src/app/App.tsx`
-- Create: `src/app/App.test.tsx`
+- Create: `src/shared/layout/AppShell.test.tsx`
 
 **Interfaces:**
-- Consumes: `TabBar`, `Container`, and `Heading` from the design system package root; `onNavigate(screen: "dashboard" | "tickets"): void` from `App`.
+- Consumes: `TabBar` and `Container` from the design system package root; `onNavigate(screen: "dashboard" | "tickets"): void` from its caller.
 - Produces: `AppShell({ activeScreen, onNavigate, children })`, where `activeScreen` is `"dashboard" | "tickets"`.
 
 - [ ] **Step 1: Write a failing navigation test**
@@ -115,11 +115,22 @@ git commit -m "feat: add dashboard ticket state"
 ```tsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import App from "./App";
+import { useState } from "react";
+import { AppShell } from "./AppShell";
+
+function AppShellFixture() {
+  const [screen, setScreen] = useState<"dashboard" | "tickets">("dashboard");
+
+  return (
+    <AppShell activeScreen={screen} onNavigate={setScreen}>
+      <h1>{screen === "dashboard" ? "대시보드" : "티켓 목록"}</h1>
+    </AppShell>
+  );
+}
 
 it("switches from the dashboard to the ticket list", async () => {
   const user = userEvent.setup();
-  render(<App />);
+  render(<AppShellFixture />);
 
   expect(screen.getByRole("heading", { name: "대시보드" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "티켓 목록" }));
@@ -129,23 +140,17 @@ it("switches from the dashboard to the ticket list", async () => {
 
 - [ ] **Step 2: Run the navigation test to verify it fails**
 
-Run: `npm run test -- src/app/App.test.tsx`
+Run: `npm run test -- src/shared/layout/AppShell.test.tsx`
 
-Expected: FAIL because the app starts on the ticket list and does not expose tab navigation.
+Expected: FAIL because the application shell does not exist.
 
 - [ ] **Step 3: Implement the smallest app shell and screen state**
 
 ```tsx
-type AppScreen = "dashboard" | "tickets";
-
-export default function App() {
-  const [screen, setScreen] = useState<AppScreen>("dashboard");
-
-  return (
-    <AppShell activeScreen={screen} onNavigate={setScreen}>
-      {screen === "dashboard" ? <DashboardPage /> : <TicketListPage />}
-    </AppShell>
-  );
+export interface AppShellProps {
+  activeScreen: "dashboard" | "tickets";
+  onNavigate: (screen: "dashboard" | "tickets") => void;
+  children: ReactNode;
 }
 ```
 
@@ -153,14 +158,14 @@ Use the verified `TabBar` package API with `tabList`, `selected`, and `onSelect`
 
 - [ ] **Step 4: Run the navigation test to verify it passes**
 
-Run: `npm run test -- src/app/App.test.tsx`
+Run: `npm run test -- src/shared/layout/AppShell.test.tsx`
 
 Expected: PASS; both tabs are keyboard-operable design-system controls.
 
 - [ ] **Step 5: Commit the app shell**
 
 ```bash
-git add src/app/App.tsx src/app/App.test.tsx src/shared/layout/AppShell.tsx
+git add src/shared/layout/AppShell.tsx src/shared/layout/AppShell.test.tsx
 git commit -m "feat: add app navigation shell"
 ```
 
@@ -169,6 +174,8 @@ git commit -m "feat: add app navigation shell"
 **Files:**
 - Create: `src/features/dashboard/DashboardPage.tsx`
 - Create: `src/features/dashboard/DashboardPage.test.tsx`
+- Modify: `src/app/App.tsx`
+- Create: `src/app/App.test.tsx`
 - Modify: `src/styles/app.css`
 
 **Interfaces:**
@@ -231,10 +238,20 @@ Run: `npm run test -- src/features/dashboard/DashboardPage.test.tsx`
 
 Expected: PASS with summary, queue navigation, loading, error/retry, and empty-queue coverage.
 
-- [ ] **Step 7: Commit the dashboard screen**
+- [ ] **Step 7: Assemble the dashboard in `App`**
+
+Make `App` own `"dashboard" | "tickets"` screen state, render `AppShell`, and show `DashboardPage` by default. Its `App.test.tsx` must use `userEvent` to select `티켓 목록`, then assert that the ticket-list heading is visible. This composition is intentionally separate from `AppShell`'s own interaction test.
+
+- [ ] **Step 8: Run the assembled app test**
+
+Run: `npm run test -- src/app/App.test.tsx`
+
+Expected: PASS; the default dashboard and ticket-list navigation destination are both rendered through the real app composition.
+
+- [ ] **Step 9: Commit the dashboard screen**
 
 ```bash
-git add src/features/dashboard/DashboardPage.tsx src/features/dashboard/DashboardPage.test.tsx src/styles/app.css
+git add src/app/App.tsx src/app/App.test.tsx src/features/dashboard/DashboardPage.tsx src/features/dashboard/DashboardPage.test.tsx src/styles/app.css
 git commit -m "feat: add operations dashboard"
 ```
 
