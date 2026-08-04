@@ -42,8 +42,8 @@ describe("TicketListPage", () => {
     render(<TicketListPage />);
 
     const statusFilter = within(screen.getByRole("group", { name: "상태" }));
-    await user.click(statusFilter.getByRole("button", { name: "옵션 목록 열기" }));
-    await user.click(statusFilter.getByRole("button", { name: "신규" }));
+    await user.click(statusFilter.getByRole("combobox", { name: "전체 상태" }));
+    await user.click(screen.getByRole("option", { name: "신규" }));
 
     expect(screen.getByText("결제 내역 확인 요청")).toBeVisible();
     expect(screen.queryByText("로그인 오류 문의")).not.toBeInTheDocument();
