@@ -182,3 +182,9 @@ input {
   padding: calc(var(--spacing) * 6);
   background: var(--color-uui-surface-primary);
 }
+
+.ticket-detail-page__processing {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--spacing) * 4);
+}

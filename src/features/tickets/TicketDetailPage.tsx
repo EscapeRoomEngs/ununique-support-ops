@@ -2,16 +2,23 @@ import {
   Body,
   Button,
   Container,
+  Dialog,
+  Dropdown,
   Heading,
+  TextField,
+  type DropdownOption,
 } from "@escaperoomengs/ununique-design-system-web";
 import { useState } from "react";
-import { assignees, tickets } from "./mockTickets";
+import { assignees, tickets as mockTickets } from "./mockTickets";
 import { findTicketById } from "./ticketDetailState";
-import { ticketStatusLabels } from "./types";
+import type { TicketUpdate } from "./ticketProcessingState";
+import { ticketStatusLabels, type Ticket } from "./types";
 
 interface TicketDetailPageProps {
   ticketId: string;
   onBackToList: () => void;
+  onTicketUpdate?: (update: TicketUpdate) => void;
+  tickets?: Ticket[];
   initialLoadState?: TicketDetailLoadState;
 }
 
@@ -28,8 +35,15 @@ export function TicketDetailPage({
   ticketId,
   onBackToList,
   initialLoadState = "ready",
+  onTicketUpdate,
+  tickets = mockTickets,
 }: TicketDetailPageProps) {
   const [loadState, setLoadState] = useState<TicketDetailLoadState>(initialLoadState);
+  const [draftStatus, setDraftStatus] = useState<string>("");
+  const [draftAssigneeId, setDraftAssigneeId] = useState("");
+  const [reply, setReply] = useState("");
+  const [isConfirming, setIsConfirming] = useState(false);
+  const [isUpdated, setIsUpdated] = useState(false);
   const ticket = findTicketById(tickets, ticketId);
 
   if (loadState === "loading" || loadState === "error" || !ticket) {
@@ -55,6 +69,21 @@ export function TicketDetailPage({
   }
 
   const assignee = assignees.find(({ id }) => id === ticket.assigneeId);
+  const selectedStatus = draftStatus || ticket.status;
+  const selectedAssigneeId = draftAssigneeId || ticket.assigneeId;
+  const statusOptions: DropdownOption[] = Object.entries(ticketStatusLabels).map(([id, name]) => ({ id, name }));
+  const assigneeOptions: DropdownOption[] = assignees.map(({ id, name }) => ({ id, name }));
+  const hasChanges = selectedStatus !== ticket.status || selectedAssigneeId !== ticket.assigneeId || Boolean(reply.trim());
+
+  function confirmUpdate() {
+    onTicketUpdate?.({
+      status: selectedStatus as TicketUpdate["status"],
+      assigneeId: selectedAssigneeId,
+      reply,
+    });
+    setIsConfirming(false);
+    setIsUpdated(true);
+  }
 
   return (
     <section className="uui-root ticket-detail-page" aria-labelledby="ticket-detail-heading">
@@ -82,6 +111,36 @@ export function TicketDetailPage({
           </dl>
         </section>
 
+        <section aria-labelledby="ticket-processing-heading">
+          <h2 id="ticket-processing-heading" className="ticket-list-page__section-title">티켓 처리</h2>
+          <div className="ticket-detail-page__processing">
+            <fieldset className="ticket-list-page__filter-group">
+              <legend className="ticket-list-page__label">상태</legend>
+              <Dropdown
+                keyValue={{ id: "id", name: "name" }}
+                optionList={statusOptions}
+                selected={statusOptions.find((option) => option.id === selectedStatus)}
+                onChange={(option) => { setDraftStatus(String(option.id)); setIsUpdated(false); }}
+              />
+            </fieldset>
+            <fieldset className="ticket-list-page__filter-group">
+              <legend className="ticket-list-page__label">담당자</legend>
+              <Dropdown
+                keyValue={{ id: "id", name: "name" }}
+                optionList={assigneeOptions}
+                selected={assigneeOptions.find((option) => option.id === selectedAssigneeId)}
+                onChange={(option) => { setDraftAssigneeId(String(option.id)); setIsUpdated(false); }}
+              />
+            </fieldset>
+            <div>
+              <label htmlFor="ticket-reply" className="ticket-list-page__label">답변</label>
+              <TextField id="ticket-reply" aria-label="답변" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
+            </div>
+            <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
+            {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}
+          </div>
+        </section>
+
         <section aria-labelledby="ticket-history-heading">
           <h2 id="ticket-history-heading" className="ticket-list-page__section-title">처리 이력</h2>
           <ol className="ticket-detail-page__history">
@@ -94,6 +153,16 @@ export function TicketDetailPage({
           </ol>
         </section>
       </Container>
+      {isConfirming ? (
+        <Dialog
+          title="티켓 변경사항을 저장할까요?"
+          messages={`상태: ${ticketStatusLabels[selectedStatus as TicketUpdate["status"]]}\n담당자: ${assignees.find(({ id }) => id === selectedAssigneeId)?.name ?? "미배정"}${reply.trim() ? `\n답변: ${reply.trim()}` : ""}`}
+          btns={[
+            { text: "취소", property: "outlined", onClick: () => setIsConfirming(false) },
+            { text: "저장", onClick: confirmUpdate },
+          ]}
+        />
+      ) : null}
     </section>
   );
 }
