@@ -122,26 +122,13 @@ Run: `npm test -- src/app/App.test.tsx src/features/tickets/TicketListPage.test.
 
 Expected: PASS, with the app theme boundary, TabBar ArrowRight navigation, and Dropdown keyboard filtering all verified.
 
-### Task 3: Validate the Updated Design System Integration
-
-**Files:**
-- Modify: `package.json`
-- Modify: `package-lock.json`
-- Modify: `src/app/App.tsx`
-- Modify: `src/app/App.test.tsx`
-- Modify: `src/features/tickets/TicketListPage.test.tsx`
-
-**Interfaces:**
-- Consumes: the complete Task 2 application and dependency update.
-- Produces: a clean, releasable design system update with no application-specific compatibility workaround unless verification identifies one.
-
-- [ ] **Step 1: Inspect the final diff for unintended package or style changes**
+- [ ] **Step 4: Inspect the final diff for unintended package or style changes**
 
 Run: `git diff --check && git diff -- package.json package-lock.json src/app/App.tsx src/app/App.test.tsx src/features/tickets/TicketListPage.test.tsx`
 
 Expected: only the 1.1.0 dependency resolution, `ThemeProvider`, and the three keyboard/theme regression tests are present.
 
-- [ ] **Step 2: Run the required quality gates**
+- [ ] **Step 5: Run the required quality gates**
 
 Run: `npm run lint`
 
@@ -155,7 +142,7 @@ Run: `npm run build`
 
 Expected: PASS after TypeScript compiles against the 1.1.0 declarations and Vite produces the application bundle.
 
-- [ ] **Step 3: Commit the implementation**
+- [ ] **Step 6: Commit the implementation**
 
 ```bash
 git add package.json package-lock.json src/app/App.tsx src/app/App.test.tsx src/features/tickets/TicketListPage.test.tsx
