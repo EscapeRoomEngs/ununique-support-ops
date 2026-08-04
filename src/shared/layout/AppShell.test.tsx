@@ -21,7 +21,7 @@ describe("AppShell", () => {
     render(<AppShellFixture />);
 
     expect(screen.getByRole("heading", { name: "대시보드" })).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "티켓 목록" }));
+    await user.click(screen.getByRole("tab", { name: "티켓 목록" }));
     expect(screen.getByRole("heading", { name: "티켓 목록" })).toBeVisible();
   });
 });

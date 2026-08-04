@@ -7,13 +7,32 @@ import App from "./App";
 expect.extend(toHaveNoViolations);
 
 describe("App", () => {
+  it("declares the Red design system theme boundary", () => {
+    render(<App />);
+
+    expect(screen.getByRole("main").closest("[data-uui-theme]")).toHaveAttribute(
+      "data-uui-theme",
+      "red",
+    );
+  });
+
+  it("moves to the ticket list with the TabBar ArrowRight key", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    screen.getByRole("tab", { name: "대시보드" }).focus();
+    await user.keyboard("{ArrowRight}");
+
+    expect(screen.getByRole("heading", { name: "티켓 목록" })).toBeVisible();
+  });
+
   it("shows the dashboard first and opens the ticket list from navigation", async () => {
     const user = userEvent.setup();
 
     render(<App />);
 
     expect(screen.getByRole("heading", { name: "대시보드" })).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "티켓 목록" }));
+    await user.click(screen.getByRole("tab", { name: "티켓 목록" }));
     expect(screen.getByRole("heading", { name: "티켓 목록" })).toBeVisible();
   });
 
