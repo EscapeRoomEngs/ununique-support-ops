@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe, toHaveNoViolations } from "jest-axe";
 import { describe, expect, it } from "vitest";
 import App from "./App";
+
+expect.extend(toHaveNoViolations);
 
 describe("App", () => {
   it("shows the dashboard first and opens the ticket list from navigation", async () => {
@@ -21,5 +24,11 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "TKT-1001 결제 내역 확인 요청 열기" }));
     expect(screen.getByText("선택한 티켓: TKT-1001")).toBeVisible();
+  });
+
+  it("has no detectable accessibility violations on the dashboard", async () => {
+    const { container } = render(<App />);
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

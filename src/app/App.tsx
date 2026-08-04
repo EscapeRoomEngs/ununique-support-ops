@@ -16,10 +16,14 @@ export default function App() {
     setScreen({ name: "ticket-detail", ticketId });
   }
 
+  function navigate(name: "dashboard" | "tickets") {
+    setScreen(name === "dashboard" ? { name: "dashboard" } : { name: "tickets" });
+  }
+
   const activeScreen = screen.name === "ticket-detail" ? "tickets" : screen.name;
 
   return (
-    <AppShell activeScreen={activeScreen} onNavigate={(name) => setScreen({ name })}>
+    <AppShell activeScreen={activeScreen} onNavigate={navigate}>
       {screen.name === "dashboard" ? <DashboardPage onTicketOpen={openTicket} /> : null}
       {screen.name === "tickets" ? <TicketListPage onTicketOpen={openTicket} /> : null}
       {screen.name === "ticket-detail" ? (

@@ -12,7 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { assignees, tickets } from "./mockTickets";
 import { filterTickets, getPage, togglePageSelection } from "./ticketListState";
-import { ticketStatusLabels, type TicketFilters, type TicketStatus } from "./types";
+import { ticketStatusLabels, type TicketFilters } from "./types";
 
 const pageSize = 5;
 
