@@ -1,0 +1,58 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { axe, toHaveNoViolations } from "jest-axe";
+import { describe, expect, it, vi } from "vitest";
+import { TicketDetailPage } from "./TicketDetailPage";
+
+expect.extend(toHaveNoViolations);
+
+describe("TicketDetailPage", () => {
+  it("renders the inquiry, customer, and processing history", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("heading", { name: "결제 내역 확인 요청" })).toBeVisible();
+    expect(screen.getByText("결제 내역을 확인하고 싶습니다.")).toBeVisible();
+    expect(screen.getByText("주식회사 유니크")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "처리 이력" })).toBeVisible();
+  });
+
+  it("returns to the ticket list when the return action is selected", async () => {
+    const onBackToList = vi.fn();
+    const user = userEvent.setup();
+
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={onBackToList} />);
+
+    await user.click(screen.getByRole("button", { name: "티켓 목록으로 돌아가기" }));
+    expect(onBackToList).toHaveBeenCalledOnce();
+  });
+
+  it("announces loading while ticket data is unavailable", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" initialLoadState="loading" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("티켓을 불러오는 중입니다");
+  });
+
+  it("announces an error and retries the local ticket detail", async () => {
+    const user = userEvent.setup();
+
+    render(<TicketDetailPage ticketId="TKT-1001" initialLoadState="error" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("티켓을 불러올 수 없습니다");
+    await user.click(screen.getByRole("button", { name: "다시 시도" }));
+    expect(screen.getByText("결제 내역을 확인하고 싶습니다.")).toBeVisible();
+  });
+
+  it("explains an unknown ticket ID", () => {
+    render(<TicketDetailPage ticketId="TKT-9999" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("티켓을 찾을 수 없습니다");
+  });
+
+  it("has no detectable accessibility violations", async () => {
+    const { container } = render(
+      <TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />,
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
