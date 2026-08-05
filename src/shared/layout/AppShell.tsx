@@ -1,4 +1,4 @@
-import { Container, TabBar, type TabItem } from "@escaperoomengs/ununique-design-system-web";
+import { Body, Container, TabBar, type TabItem } from "@escaperoomengs/ununique-design-system-web";
 import type { ReactNode } from "react";
 
 const navigationItems: TabItem[] = [
@@ -18,8 +18,17 @@ export function AppShell({ activeScreen, onNavigate, children }: AppShellProps) 
   const selectedItem = navigationItems.find((item) => item.id === activeScreen);
 
   return (
-    <div className="uui-root app-shell">
-      <Container direction="column" align="stretch" className="app-shell__content">
+    <Container
+      direction="column"
+      align="stretch"
+      spacing={0}
+      bgColor="secondary"
+      className="uui-root app-shell"
+    >
+      <Container direction="column" align="stretch" spacing={24} className="app-shell__content">
+        <header>
+          <Body fontStyle="Small" fontColor="secondary">Ununique Support Ops</Body>
+        </header>
         <nav aria-label="주요 메뉴">
           <TabBar
             tabList={navigationItems}
@@ -27,8 +36,8 @@ export function AppShell({ activeScreen, onNavigate, children }: AppShellProps) 
             onSelect={(item) => onNavigate(String(item.id) as AppScreen)}
           />
         </nav>
-        <main>{children}</main>
+        <main className="app-shell__main">{children}</main>
       </Container>
-    </div>
+    </Container>
   );
 }
