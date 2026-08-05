@@ -48,28 +48,6 @@ body {
   border: 0;
 }
 
-.ticket-list-page__filter-search > div,
-.ticket-list-page__filter-group > div,
-.ticket-detail-page__filter-group > div,
-.ticket-detail-page__processing-field > div,
-.ticket-list-page__filter-dropdown,
-.ticket-detail-page__filter-dropdown {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-}
-
-.ticket-list-page__filter-search > div:has(:focus-visible),
-.ticket-detail-page__processing-field > div:has(:focus-visible) {
-  outline: none;
-  outline-offset: 0;
-}
-
-.ticket-list-page__filter-search > div > input,
-.ticket-detail-page__processing-field > div > input {
-  border: 0;
-}
-
 .ticket-list-page__results-heading {
   display: flex;
   align-items: center;

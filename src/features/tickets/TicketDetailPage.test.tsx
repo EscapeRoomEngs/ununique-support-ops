@@ -31,6 +31,14 @@ describe("TicketDetailPage", () => {
     expect(reply).toHaveFocus();
   });
 
+  it("uses the design system full-width controls for ticket processing", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("textbox", { name: "답변" }).parentElement).toHaveClass("w-full");
+    expect(screen.getAllByRole("combobox").every((control) => control.parentElement?.classList.contains("w-full")))
+      .toBe(true);
+  });
+
   it("moves keyboard focus from a non-empty reply to its clear action", async () => {
     const user = userEvent.setup();
     render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);

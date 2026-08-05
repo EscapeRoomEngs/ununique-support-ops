@@ -182,7 +182,7 @@ export function TicketDetailPage({
             <fieldset className="ticket-detail-page__filter-group">
               <legend>상태</legend>
               <Dropdown
-                className="ticket-detail-page__filter-dropdown"
+                fullWidth
                 keyValue={{ id: "id", name: "name" }}
                 optionList={statusOptions}
                 selected={statusOptions.find((option) => option.id === selectedStatus)}
@@ -192,7 +192,7 @@ export function TicketDetailPage({
             <fieldset className="ticket-detail-page__filter-group">
               <legend>담당자</legend>
               <Dropdown
-                className="ticket-detail-page__filter-dropdown"
+                fullWidth
                 keyValue={{ id: "id", name: "name" }}
                 optionList={assigneeOptions}
                 selected={assigneeOptions.find((option) => option.id === selectedAssigneeId)}
@@ -201,7 +201,7 @@ export function TicketDetailPage({
             </fieldset>
             <div className="ticket-detail-page__processing-field">
               <Label htmlFor="ticket-reply" fontColor="secondary">답변</Label>
-              <TextField id="ticket-reply" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
+              <TextField id="ticket-reply" size="Large" fullWidth value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
             </div>
             <div className="ticket-detail-page__processing-actions">
               <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />

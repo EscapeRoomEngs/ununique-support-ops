@@ -39,6 +39,16 @@ describe("TicketListPage", () => {
     expect(screen.getByLabelText("검색어")).toHaveAttribute("id", "ticket-search");
   });
 
+  it("uses the design system full-width controls for filters", () => {
+    render(<TicketListPage />);
+
+    expect(screen.getByRole("textbox", { name: "검색어" }).parentElement).toHaveClass("w-full");
+    expect(within(screen.getByRole("group", { name: "상태" })).getByRole("combobox").parentElement)
+      .toHaveClass("w-full");
+    expect(within(screen.getByRole("group", { name: "담당자" })).getByRole("combobox").parentElement)
+      .toHaveClass("w-full");
+  });
+
   it("keeps keyboard focus on the search field", async () => {
     const user = userEvent.setup();
     render(<TicketListPage />);

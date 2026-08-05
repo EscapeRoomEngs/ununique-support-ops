@@ -126,6 +126,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
                   id="ticket-search"
                   placeholder="티켓 번호, 제목, 고객명을 입력하세요"
                   size="Large"
+                  fullWidth
                   value={filters.keyword}
                   onChange={(keyword) => updateFilters({ ...filters, keyword })}
                 />
@@ -134,7 +135,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
                 <legend>상태</legend>
                 <Dropdown
-                  className="ticket-list-page__filter-dropdown"
+                  fullWidth
                   keyValue={{ id: "id", name: "name" }}
                   optionList={statusOptions}
                   selected={statusOptions.find((option) => option.id === filters.status)}
@@ -148,7 +149,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <fieldset className="ticket-list-page__filter-group ticket-list-page__filter-control">
                 <legend>담당자</legend>
                 <Dropdown
-                  className="ticket-list-page__filter-dropdown"
+                  fullWidth
                   keyValue={{ id: "id", name: "name" }}
                   optionList={assigneeOptions}
                   selected={assigneeOptions.find((option) => option.id === filters.assigneeId)}
