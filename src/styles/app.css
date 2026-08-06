@@ -188,3 +188,23 @@ input {
   justify-items: start;
   gap: calc(var(--spacing) * 4);
 }
+
+@media (max-width: 48rem) {
+  .app-shell__content,
+  .ticket-list-page__content,
+  .ticket-detail-page__content {
+    padding: calc(var(--spacing) * 4);
+  }
+
+  .ticket-detail-page__header {
+    flex-direction: column;
+  }
+
+  .ticket-detail-page__customer-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-detail-page__processing {
+    justify-items: stretch;
+  }
+}

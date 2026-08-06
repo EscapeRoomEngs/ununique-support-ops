@@ -7,6 +7,18 @@ import { TicketDetailPage } from "./TicketDetailPage";
 expect.extend(toHaveNoViolations);
 
 describe("TicketDetailPage", () => {
+  it("uses a full-width flex column for page content", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    expect(document.querySelector(".ticket-detail-page__content")).toHaveClass("flex");
+  });
+
+  it("uses a full-width reply control", () => {
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
+
+    expect(screen.getByRole("textbox", { name: "답변" }).parentElement).toHaveClass("w-full");
+  });
+
   it("renders the inquiry, customer, and processing history", () => {
     render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} />);
 

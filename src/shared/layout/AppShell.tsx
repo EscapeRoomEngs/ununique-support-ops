@@ -19,7 +19,7 @@ export function AppShell({ activeScreen, onNavigate, children }: AppShellProps) 
 
   return (
     <div className="uui-root app-shell">
-      <Container direction="column" align="stretch" className="app-shell__content">
+      <Container display="flex" direction="column" align="stretch" className="app-shell__content">
         <nav aria-label="주요 메뉴">
           <TabBar
             tabList={navigationItems}
