@@ -185,7 +185,7 @@ input {
 
 .ticket-detail-page__processing {
   display: grid;
-  justify-items: start;
+  justify-items: stretch;
   gap: calc(var(--spacing) * 4);
 }
 
@@ -204,7 +204,4 @@ input {
     grid-template-columns: 1fr;
   }
 
-  .ticket-detail-page__processing {
-    justify-items: stretch;
-  }
 }
