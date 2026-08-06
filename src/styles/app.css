@@ -204,4 +204,8 @@ input {
     grid-template-columns: 1fr;
   }
 
+  [role="dialog"] > section {
+    box-sizing: border-box;
+    width: 100%;
+  }
 }
