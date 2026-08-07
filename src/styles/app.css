@@ -185,6 +185,27 @@ input {
 
 .ticket-detail-page__processing {
   display: grid;
-  justify-items: start;
+  justify-items: stretch;
   gap: calc(var(--spacing) * 4);
+}
+
+@media (max-width: 48rem) {
+  .app-shell__content,
+  .ticket-list-page__content,
+  .ticket-detail-page__content {
+    padding: calc(var(--spacing) * 4);
+  }
+
+  .ticket-detail-page__header {
+    flex-direction: column;
+  }
+
+  .ticket-detail-page__customer-list {
+    grid-template-columns: 1fr;
+  }
+
+  [role="dialog"] > section {
+    box-sizing: border-box;
+    width: 100%;
+  }
 }

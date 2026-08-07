@@ -55,7 +55,7 @@ export function TicketDetailPage({
 
     return (
       <section className="uui-root ticket-detail-page">
-        <Container direction="column" align="stretch" className="ticket-detail-page__content">
+        <Container display="flex" direction="column" align="stretch" className="ticket-detail-page__content">
           <div role="status" className="ticket-detail-page__state">
             <Body>{message}</Body>
             {loadState === "error" ? (
@@ -87,7 +87,7 @@ export function TicketDetailPage({
 
   return (
     <section className="uui-root ticket-detail-page" aria-labelledby="ticket-detail-heading">
-      <Container direction="column" align="stretch" className="ticket-detail-page__content">
+      <Container display="flex" direction="column" align="stretch" className="ticket-detail-page__content">
         <header className="ticket-detail-page__header">
           <div>
             <Heading fontStyle="Large" id="ticket-detail-heading">{ticket.subject}</Heading>
@@ -119,6 +119,7 @@ export function TicketDetailPage({
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={statusOptions}
+                fullWidth
                 selected={statusOptions.find((option) => option.id === selectedStatus)}
                 onChange={(option) => { setDraftStatus(String(option.id)); setIsUpdated(false); }}
               />
@@ -128,13 +129,14 @@ export function TicketDetailPage({
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={assigneeOptions}
+                fullWidth
                 selected={assigneeOptions.find((option) => option.id === selectedAssigneeId)}
                 onChange={(option) => { setDraftAssigneeId(String(option.id)); setIsUpdated(false); }}
               />
             </fieldset>
             <div>
               <label htmlFor="ticket-reply" className="ticket-list-page__label">답변</label>
-              <TextField id="ticket-reply" aria-label="답변" size="Large" value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
+              <TextField id="ticket-reply" aria-label="답변" size="Large" fullWidth value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
             </div>
             <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
             {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}

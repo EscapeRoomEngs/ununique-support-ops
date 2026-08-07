@@ -7,6 +7,21 @@ import { TicketListPage } from "./TicketListPage";
 expect.extend(toHaveNoViolations);
 
 describe("TicketListPage", () => {
+  it("uses a full-width flex column for page content", () => {
+    render(<TicketListPage />);
+
+    expect(document.querySelector(".ticket-list-page__content")).toHaveClass("flex");
+  });
+
+  it("uses full-width controls in the filter row", () => {
+    render(<TicketListPage />);
+
+    expect(screen.getByRole("textbox", { name: "티켓 검색" }).parentElement).toHaveClass("w-full");
+    expect(
+      within(screen.getByRole("group", { name: "상태" })).getByRole("combobox").parentElement,
+    ).toHaveClass("w-full");
+  });
+
   it("filters tickets when an operator selects New with the keyboard", async () => {
     const user = userEvent.setup();
     render(<TicketListPage />);

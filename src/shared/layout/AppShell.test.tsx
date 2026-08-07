@@ -15,6 +15,16 @@ function AppShellFixture() {
 }
 
 describe("AppShell", () => {
+  it("uses a full-width flex column for the application shell", () => {
+    render(
+      <AppShell activeScreen="dashboard" onNavigate={() => undefined}>
+        <h1>대시보드</h1>
+      </AppShell>,
+    );
+
+    expect(screen.getByRole("navigation", { name: "주요 메뉴" }).parentElement).toHaveClass("flex");
+  });
+
   it("switches from the dashboard to the ticket list", async () => {
     const user = userEvent.setup();
 

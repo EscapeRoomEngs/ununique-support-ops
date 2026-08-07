@@ -84,7 +84,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
 
   return (
     <section className="uui-root ticket-list-page" aria-labelledby="ticket-list-heading">
-      <Container direction="column" align="stretch" className="ticket-list-page__content">
+      <Container display="flex" direction="column" align="stretch" className="ticket-list-page__content">
         <header>
           <Heading fontStyle="Large" id="ticket-list-heading">티켓 목록</Heading>
           <Body fontColor="secondary">고객 문의를 검색하고 처리 상태를 확인하세요.</Body>
@@ -100,6 +100,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
                 aria-label="티켓 검색"
                 placeholder="티켓 번호, 제목, 고객명을 입력하세요"
                 size="Large"
+                fullWidth
                 value={filters.keyword}
                 onChange={(keyword) => updateFilters({ ...filters, keyword })}
               />
@@ -110,6 +111,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={statusOptions}
+                fullWidth
                 selected={statusOptions.find((option) => option.id === filters.status)}
                 onChange={(option) => updateFilters({
                   ...filters,
@@ -123,6 +125,7 @@ export function TicketListPage({ initialLoadState = "ready", onTicketOpen, ticke
               <Dropdown
                 keyValue={{ id: "id", name: "name" }}
                 optionList={assigneeOptions}
+                fullWidth
                 selected={assigneeOptions.find((option) => option.id === filters.assigneeId)}
                 onChange={(option) => updateFilters({
                   ...filters,
