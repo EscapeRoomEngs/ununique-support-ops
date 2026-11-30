@@ -86,7 +86,12 @@ export function TicketDetailPage({
   }
 
   return (
-    <section className="uui-root ticket-detail-page" aria-labelledby="ticket-detail-heading">
+    <section className="uui-root ticket-detail-page" aria-labelledby="ticket-detail-heading" onMouseDown={(event) => {
+      // DS 1.2.0 clears focus on a backdrop click even with backdrop dismissal disabled.
+      if (isConfirming && event.target instanceof Element && event.target.matches('[role="dialog"][aria-modal="true"]')) {
+        event.preventDefault();
+      }
+    }}>
       <Container display="flex" direction="column" align="stretch" className="ticket-detail-page__content">
         <header className="ticket-detail-page__header">
           <div>
@@ -134,11 +139,14 @@ export function TicketDetailPage({
                 onChange={(option) => { setDraftAssigneeId(String(option.id)); setIsUpdated(false); }}
               />
             </fieldset>
-            <div>
+            <div className="ticket-detail-page__reply">
               <label htmlFor="ticket-reply" className="ticket-list-page__label">답변</label>
               <TextField id="ticket-reply" aria-label="답변" size="Large" fullWidth value={reply} onChange={(value) => { setReply(value); setIsUpdated(false); }} />
             </div>
-            <Button text="변경사항 저장" disabled={!hasChanges} onClick={() => setIsConfirming(true)} />
+            <Button text="변경사항 저장" disabled={!hasChanges} onClick={(event) => {
+              event.currentTarget.focus();
+              setIsConfirming(true);
+            }} />
             {isUpdated ? <p role="status">티켓이 업데이트되었습니다. 변경사항과 처리 이력을 확인하세요.</p> : null}
           </div>
         </section>
@@ -158,6 +166,8 @@ export function TicketDetailPage({
       {isConfirming ? (
         <Dialog
           title="티켓 변경사항을 저장할까요?"
+          onClose={() => setIsConfirming(false)}
+          closeOnOverlayClick={false}
           messages={`상태: ${ticketStatusLabels[selectedStatus as TicketUpdate["status"]]}\n담당자: ${assignees.find(({ id }) => id === selectedAssigneeId)?.name ?? "미배정"}${reply.trim() ? `\n답변: ${reply.trim()}` : ""}`}
           btns={[
             { text: "취소", property: "outlined", onClick: () => setIsConfirming(false) },

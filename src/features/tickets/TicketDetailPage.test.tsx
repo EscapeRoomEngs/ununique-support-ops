@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { describe, expect, it, vi } from "vitest";
@@ -74,6 +74,30 @@ describe("TicketDetailPage", () => {
     await user.click(screen.getByRole("button", { name: "저장" }));
     expect(onTicketUpdate).toHaveBeenCalledWith(expect.objectContaining({ reply: "확인 후 안내드리겠습니다." }));
     expect(screen.getByRole("status")).toHaveTextContent("티켓이 업데이트되었습니다");
+  });
+
+  it("cancels the confirmation with Escape and restores focus to the save action", async () => {
+    const onTicketUpdate = vi.fn();
+    const user = userEvent.setup();
+    render(<TicketDetailPage ticketId="TKT-1001" onBackToList={() => undefined} onTicketUpdate={onTicketUpdate} />);
+
+    await user.type(screen.getByRole("textbox", { name: "답변" }), "답변 초안");
+    const save = screen.getByRole("button", { name: "변경사항 저장" });
+    fireEvent.click(save);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeVisible();
+    const cancel = screen.getByRole("button", { name: "취소" });
+    expect(cancel).toHaveFocus();
+    await user.click(dialog);
+    expect(dialog).toBeVisible();
+    expect(cancel).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(save).toHaveFocus();
+    expect(screen.getByRole("textbox", { name: "답변" })).toHaveValue("답변 초안");
+    expect(onTicketUpdate).not.toHaveBeenCalled();
   });
 
   it("has no detectable accessibility violations", async () => {
