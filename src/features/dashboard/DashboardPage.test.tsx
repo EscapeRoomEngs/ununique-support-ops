@@ -5,6 +5,14 @@ import { tickets } from "../tickets/mockTickets";
 import { DashboardPage } from "./DashboardPage";
 
 describe("DashboardPage", () => {
+  it("keeps pending ticket rows in a named, keyboard-focusable scroll region", () => {
+    render(<DashboardPage />);
+
+    const tableRegion = screen.getByRole("region", { name: "처리 대기 티켓 표" });
+    expect(tableRegion).toHaveAttribute("tabindex", "0");
+    expect(tableRegion).toContainElement(screen.getByRole("table"));
+  });
+
   it("shows the ticket count for each status", () => {
     render(<DashboardPage />);
 

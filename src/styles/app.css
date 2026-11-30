@@ -45,6 +45,16 @@ input {
   border: 0;
 }
 
+.ticket-list-page__search,
+.ticket-detail-page__reply {
+  min-width: 0;
+}
+
+.ticket-list-page__search > div,
+.ticket-detail-page__reply > div {
+  box-sizing: border-box;
+}
+
 .ticket-list-page__section-title {
   margin: 0 0 calc(var(--spacing) * 3);
   font-size: inherit;
@@ -60,6 +70,10 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.ticket-list-page__table-scroll {
+  overflow-x: auto;
 }
 
 .ticket-list-page__table {
@@ -105,6 +119,7 @@ input {
 
 .dashboard-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--spacing) * 8);
 }
 

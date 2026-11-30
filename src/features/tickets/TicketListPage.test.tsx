@@ -7,6 +7,14 @@ import { TicketListPage } from "./TicketListPage";
 expect.extend(toHaveNoViolations);
 
 describe("TicketListPage", () => {
+  it("keeps ticket rows in a named, keyboard-focusable scroll region", () => {
+    render(<TicketListPage />);
+
+    const tableRegion = screen.getByRole("region", { name: "티켓 검색 결과 표" });
+    expect(tableRegion).toHaveAttribute("tabindex", "0");
+    expect(tableRegion).toContainElement(screen.getByRole("table"));
+  });
+
   it("uses a full-width flex column for page content", () => {
     render(<TicketListPage />);
 
